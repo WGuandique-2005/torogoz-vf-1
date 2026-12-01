@@ -1,0 +1,1399 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TOROGOZ VF-1 — Robot verificador de facturación electrónica · El Salvador</title>
+<meta name="description" content="Modelo digital 3D interactivo y ficha técnica del robot TOROGOZ VF-1, verificador de facturas electrónicas para El Salvador. Ley de Tecnología Robótica, Art. 4.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Archivo:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0D0F11; --bg2:#101215; --panel:#14171A; --line:#26292E; --line2:#1B1E22;
+  --ink:#EAE6DC; --muted:#9A958A; --faint:#605C54;
+  --acc:#FF5A1F; --ok:#4CC97B; --warn:#E8B44A; --bad:#E2543E;
+  --disp:'Chakra Petch',sans-serif; --mono:'IBM Plex Mono',monospace; --body:'Archivo',sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.65 var(--body);padding-top:58px}
+::selection{background:var(--acc);color:#120a06}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:#2b2e33;border:2px solid var(--bg)}
+img,svg{display:block}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 26px}
+
+/* ===== NAV ===== */
+nav{position:fixed;top:0;left:0;right:0;height:58px;z-index:50;display:flex;align-items:center;gap:26px;
+  padding:0 22px;background:rgba(13,15,17,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--line2)}
+.brand{display:flex;align-items:center;gap:11px;flex:none}
+.brand svg{color:var(--acc)}
+.brand b{font:700 15px var(--disp);letter-spacing:.06em}
+.brand b em{color:var(--acc);font-style:normal}
+.brand span{display:block;font:500 8.5px var(--mono);letter-spacing:.22em;color:var(--faint);margin-top:1px}
+.nav-links{display:flex;gap:22px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+.nav-links::-webkit-scrollbar{display:none}
+.nav-links a{font:500 10px var(--mono);letter-spacing:.16em;color:var(--muted);text-decoration:none;white-space:nowrap;padding:6px 0;border-bottom:1px solid transparent}
+.nav-links a:hover{color:var(--acc);border-bottom-color:var(--acc)}
+.nav-live{flex:none;display:flex;align-items:center;gap:7px;font:500 9px var(--mono);letter-spacing:.18em;color:var(--muted);
+  border:1px solid var(--line);padding:6px 10px}
+.nav-live i{width:6px;height:6px;border-radius:50%;background:var(--ok);animation:blink 2.2s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+
+/* ===== HERO / VISOR 3D ===== */
+.stage{position:relative;height:calc(100vh - 58px);min-height:620px;overflow:hidden;
+  background-image:linear-gradient(#14161a 1px,transparent 1px),linear-gradient(90deg,#14161a 1px,transparent 1px);
+  background-size:46px 46px;background-position:center}
+#c3d{position:absolute;inset:0;z-index:1}
+#c3d canvas{display:block}
+.corner{position:absolute;width:18px;height:18px;z-index:2;opacity:.5}
+.corner.tl{top:14px;left:14px;border-top:1px solid var(--acc);border-left:1px solid var(--acc)}
+.corner.tr{top:14px;right:14px;border-top:1px solid var(--acc);border-right:1px solid var(--acc)}
+.corner.bl{bottom:96px;left:14px;border-bottom:1px solid var(--acc);border-left:1px solid var(--acc)}
+.corner.br{bottom:96px;right:14px;border-bottom:1px solid var(--acc);border-right:1px solid var(--acc)}
+
+.hero-head{position:absolute;top:30px;left:34px;z-index:4;pointer-events:none;max-width:min(600px,72vw)}
+.kicker{font:500 10px var(--mono);letter-spacing:.24em;color:var(--acc);display:flex;align-items:center;gap:12px}
+.kicker::before{content:"";width:28px;height:1px;background:var(--acc)}
+.hero-head h1{font:700 clamp(38px,6vw,62px)/0.98 var(--disp);text-transform:uppercase;letter-spacing:.005em;margin:14px 0 10px}
+.hero-head h1 em{font-style:normal;color:var(--acc)}
+.hero-head .sub{color:#c4bfb2;font-size:clamp(13px,1.4vw,15.5px);max-width:520px}
+.meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.m-chip{font:500 9px var(--mono);letter-spacing:.14em;padding:5px 9px;border:1px solid var(--line);color:var(--muted);background:rgba(13,15,17,.6)}
+
+/* Consola */
+.console{position:absolute;left:34px;bottom:126px;z-index:4;width:min(380px,74vw);pointer-events:none;
+  background:rgba(13,15,17,.82);border:1px solid var(--line);backdrop-filter:blur(8px)}
+.c-head{display:flex;gap:9px;align-items:center;padding:9px 13px;border-bottom:1px solid var(--line2);
+  font:500 9.5px var(--mono);letter-spacing:.16em;color:var(--muted)}
+.c-dot{width:7px;height:7px;border-radius:50%;background:var(--ok);flex:none}
+.c-dot.warn{background:var(--warn)} .c-dot.bad{background:var(--bad)}
+#cLog{padding:9px 13px;min-height:24px;max-height:158px;overflow:hidden;font:11px/1.75 var(--mono)}
+.c-line{color:#c9c4b8;opacity:0;animation:cin .25s forwards}
+.c-line .tt{color:var(--faint);margin-right:9px}
+.c-line.ok{color:var(--ok)} .c-line.sys{color:var(--acc)} .c-line.big{font-weight:600;letter-spacing:.04em}
+@keyframes cin{to{opacity:1}}
+
+/* HUD de controles */
+.hud{position:absolute;left:0;right:0;bottom:0;z-index:5;display:flex;gap:28px;align-items:flex-end;
+  padding:16px 34px 20px;pointer-events:none;flex-wrap:wrap}
+.hud-g{pointer-events:auto}
+.hud-g.grow{flex:1}
+.hud-l{display:block;font:500 9px var(--mono);letter-spacing:.2em;color:var(--faint);margin-bottom:8px}
+.hud-b{display:flex;gap:6px;flex-wrap:wrap}
+.btn{font:600 9.5px var(--mono);letter-spacing:.1em;padding:9px 13px;background:#14171a;border:1px solid var(--line);
+  color:#b9b4a8;cursor:pointer;transition:.15s}
+.btn:hover{border-color:var(--acc);color:var(--acc)}
+.btn.on,.btn.primary{background:var(--acc);border-color:var(--acc);color:#150a05}
+.btn:disabled{opacity:.45;cursor:default}
+.btn:disabled:hover{border-color:var(--line);color:#b9b4a8}
+
+.hint{position:absolute;left:50%;bottom:130px;transform:translateX(-50%);z-index:4;pointer-events:none;
+  font:500 9.5px var(--mono);letter-spacing:.18em;color:var(--faint);transition:opacity .8s}
+.hint.off{opacity:0}
+.cue{position:absolute;right:34px;bottom:132px;z-index:4;display:flex;align-items:center;gap:9px;text-decoration:none;
+  font:500 9.5px var(--mono);letter-spacing:.18em;color:var(--muted);padding:9px 13px;border:1px solid var(--line);background:rgba(13,15,17,.7);transition:.15s}
+.cue:hover{color:var(--acc);border-color:var(--acc)}
+
+/* Etiquetas 3D */
+#labels{position:absolute;inset:0;overflow:hidden;z-index:3;pointer-events:none}
+#labels.off .chip{display:none}
+.chip{position:absolute;left:0;top:0;pointer-events:auto;display:flex;align-items:center;gap:6px;
+  background:none;border:none;cursor:pointer;white-space:nowrap;will-change:transform}
+.chip .n{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;flex:none;
+  background:rgba(13,15,17,.88);border:1px solid #3a3e45;color:var(--muted);font:600 10.5px var(--mono);transition:.15s}
+.chip .t{display:none;font:500 10px var(--mono);color:var(--ink);background:rgba(13,15,17,.94);
+  border:1px solid #3a3e45;padding:4px 8px;letter-spacing:.05em}
+.chip:hover .n{border-color:var(--acc);color:var(--acc)}
+.chip:hover .t{display:block}
+.chip.on .n{background:var(--acc);color:#150a05;border-color:var(--acc)}
+.chip.on .t{display:block;border-color:var(--acc)}
+
+/* Inspector de pieza */
+#inspector{position:absolute;top:24px;right:24px;bottom:130px;width:min(352px,88vw);z-index:6;
+  background:rgba(16,18,21,.95);border:1px solid var(--line);backdrop-filter:blur(10px);
+  display:flex;flex-direction:column;transform:translateX(calc(100% + 40px));
+  transition:transform .5s cubic-bezier(.22,1,.3,1)}
+#inspector.open{transform:none}
+.ins-head{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid var(--line2)}
+#insNum{font:600 10px var(--mono);letter-spacing:.2em;color:var(--acc)}
+#insClose{background:none;border:1px solid var(--line);width:28px;height:28px;color:var(--muted);cursor:pointer;display:grid;place-items:center;transition:.15s}
+#insClose:hover{border-color:var(--bad);color:var(--bad)}
+.ins-body{padding:18px;overflow-y:auto}
+#insCat{display:inline-block;font:600 9px var(--mono);letter-spacing:.16em;border:1px solid var(--line);padding:5px 9px;margin-bottom:12px}
+#insName{font:600 21px/1.2 var(--disp);text-transform:uppercase;letter-spacing:.02em;margin-bottom:12px}
+#insDesc{color:#c9c4b8;font-size:13.5px;margin-bottom:18px}
+.ins-dl{border-top:1px solid var(--line2)}
+.ins-dl>div{display:grid;grid-template-columns:96px 1fr;gap:12px;padding:10px 0;border-bottom:1px solid var(--line2)}
+.ins-dl dt{font:600 9px var(--mono);letter-spacing:.14em;color:var(--faint);padding-top:3px}
+.ins-dl dd{font-size:12.5px;color:#c9c4b8}
+.ins-note{margin-top:16px;font:500 9px var(--mono);letter-spacing:.14em;color:var(--faint)}
+
+/* Cargador */
+#loader{position:absolute;inset:0;z-index:20;display:grid;place-items:center;background:var(--bg);transition:opacity .6s}
+#loader.hide{opacity:0;pointer-events:none}
+#loader .l-in{text-align:center}
+#loader .l-in b{font:700 15px var(--disp);letter-spacing:.14em}
+#loader .l-in b em{color:var(--acc);font-style:normal}
+#loader .l-bar{width:190px;height:2px;background:var(--line);margin:16px auto 10px;overflow:hidden;position:relative}
+#loader .l-bar i{position:absolute;top:0;left:-40%;width:40%;height:100%;background:var(--acc);animation:load 1.1s infinite}
+@keyframes load{to{left:100%}}
+#loader .l-in span{font:500 9px var(--mono);letter-spacing:.22em;color:var(--faint)}
+
+/* ===== SECCIONES ===== */
+section{padding:96px 0;border-top:1px solid var(--line2);scroll-margin-top:58px}
+.s-head{margin-bottom:52px}
+.s-kick{display:flex;align-items:center;gap:14px;font:500 10px var(--mono);letter-spacing:.26em;color:var(--acc);margin-bottom:16px}
+.s-kick::before{content:"";width:34px;height:1px;background:var(--acc)}
+.s-kick span{color:var(--faint)}
+.s-head h2{font:700 clamp(26px,3.4vw,38px)/1.05 var(--disp);text-transform:uppercase;letter-spacing:.01em}
+.s-head p{margin-top:16px;color:var(--muted);max-width:740px;font-size:15px}
+
+/* Ficha */
+.f-grid{display:grid;grid-template-columns:7fr 5fr;gap:64px}
+.f-grid h3{font:600 13px var(--disp);text-transform:uppercase;letter-spacing:.12em;color:var(--acc);margin:38px 0 14px}
+.f-grid h3:first-child{margin-top:0}
+.f-grid p{color:#c9c4b8;font-size:15px;margin-bottom:12px}
+.prob{list-style:none;counter-reset:pr}
+.prob li{counter-increment:pr;display:grid;grid-template-columns:52px 1fr;gap:16px;padding:15px 0;border-top:1px solid var(--line2);color:#c9c4b8;font-size:14.5px}
+.prob li::before{content:counter(pr,decimal-leading-zero);font:600 12px var(--mono);color:var(--acc);padding-top:3px}
+.sectors{display:flex;flex-wrap:wrap;gap:8px}
+.stag{font:500 10.5px var(--mono);letter-spacing:.06em;padding:8px 12px;border:1px solid var(--line);background:var(--panel);color:#c9c4b8}
+.spec{border:1px solid var(--line);background:var(--bg2)}
+.spec-bar{display:flex;justify-content:space-between;padding:11px 16px;border-bottom:1px solid var(--line);
+  font:600 9px var(--mono);letter-spacing:.2em;color:var(--faint)}
+.spec-bar b{color:var(--acc)}
+.spec table{width:100%;border-collapse:collapse}
+.spec td{padding:9.5px 16px;border-bottom:1px solid var(--line2);font:400 11.5px var(--mono);vertical-align:top}
+.spec tr td:first-child{color:var(--faint);width:46%;letter-spacing:.06em}
+.spec tr td:last-child{color:#c9c4b8}
+.spec tr:last-child td{border-bottom:none}
+.blueprint{margin-top:22px;border:1px solid var(--line);background:var(--bg2);padding:18px 14px 8px}
+.blueprint svg{width:100%;height:auto}
+.bp-cap{display:flex;justify-content:space-between;padding:10px 6px 2px;font:500 8.5px var(--mono);letter-spacing:.18em;color:var(--faint)}
+
+/* Pipeline */
+.pipe{overflow-x:auto;padding-bottom:6px;scrollbar-width:thin}
+.pipe-track{display:flex;min-width:920px;position:relative;padding:4px 0 2px}
+.pipe-track::before{content:"";position:absolute;left:8px;right:8px;top:12px;height:1px;background:var(--line)}
+.ps{flex:1;padding:0 16px 0 0;position:relative}
+.ps::before{content:"";position:absolute;left:0;top:7px;width:9px;height:9px;border-radius:50%;background:var(--bg);border:2px solid var(--acc)}
+.ps b{display:block;font:600 10px var(--mono);color:var(--acc);letter-spacing:.14em;margin-left:26px}
+.ps strong{display:block;font:600 13.5px var(--disp);text-transform:uppercase;letter-spacing:.04em;margin:8px 0 5px;margin-left:26px}
+.ps span{display:block;font:400 12px/1.55 var(--body);color:var(--muted);margin-left:26px}
+
+/* Acordeón de funciones */
+.flist{margin-top:56px;border-top:1px solid var(--line2)}
+.fitem{border-bottom:1px solid var(--line2)}
+.fhead{display:grid;grid-template-columns:64px 1fr auto 30px;gap:14px;align-items:center;width:100%;
+  padding:21px 4px;background:none;border:0;color:inherit;text-align:left;cursor:pointer;font-family:var(--body)}
+.fhead .fn{font:600 12px var(--mono);color:var(--acc)}
+.fhead h3{font:600 16px var(--disp);text-transform:uppercase;letter-spacing:.03em}
+.fhead .fc{font:500 9.5px var(--mono);color:var(--muted);border:1px solid var(--line);padding:5px 9px;letter-spacing:.1em}
+.fplus{width:26px;height:26px;position:relative;justify-self:end}
+.fplus::before,.fplus::after{content:"";position:absolute;left:50%;top:50%;background:var(--muted);transition:.3s}
+.fplus::before{width:12px;height:1.5px;transform:translate(-50%,-50%)}
+.fplus::after{width:1.5px;height:12px;transform:translate(-50%,-50%)}
+.fitem.open .fplus::before{background:var(--acc)}
+.fitem.open .fplus::after{transform:translate(-50%,-50%) rotate(90deg);opacity:0}
+.fbody{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s ease}
+.fitem.open .fbody{grid-template-rows:1fr}
+.fbody-in{overflow:hidden}
+.fdesc{padding:0 4px 24px 78px;color:#c9c4b8;max-width:780px;font-size:14.5px}
+.fpieces{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0;padding:0;list-style:none}
+.fpieces li{font:500 10px var(--mono);letter-spacing:.05em;color:var(--faint);align-self:center}
+.pchip{font:500 10.5px var(--mono);letter-spacing:.05em;padding:6px 10px;border:1px solid var(--line);
+  color:#c9c4b8;background:var(--panel);cursor:pointer;transition:.15s}
+.pchip:hover{border-color:var(--acc);color:var(--acc)}
+
+/* Capas tecnológicas */
+.layer{display:grid;grid-template-columns:280px 1fr;gap:30px;padding:32px 0;border-top:1px solid var(--line2)}
+.layer:first-of-type{border-top:none;padding-top:6px}
+.layer .lc b{font:600 10.5px var(--mono);color:var(--acc);letter-spacing:.2em}
+.layer .lc h3{font:600 20px var(--disp);text-transform:uppercase;margin:9px 0 10px}
+.layer .lc p{font-size:12.5px;color:var(--muted);max-width:250px}
+.ltags{display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start}
+.ltag{font:500 11px var(--mono);letter-spacing:.05em;border:1px solid var(--line);background:var(--panel);padding:8px 12px;color:#c9c4b8}
+.std{margin-top:34px;padding:16px 20px;border:1px solid var(--line);border-left:2px solid var(--acc);
+  font:400 11.5px/1.9 var(--mono);color:var(--muted)}
+.std b{color:#c9c4b8}
+
+/* Tabla de componentes */
+.legend{display:flex;flex-wrap:wrap;gap:16px;margin-bottom:22px}
+.legend span{display:flex;align-items:center;gap:7px;font:500 10px var(--mono);letter-spacing:.1em;color:var(--muted)}
+.legend i{width:8px;height:8px;border-radius:50%}
+.tbl-hint{font:500 10px var(--mono);letter-spacing:.1em;color:var(--faint);margin-bottom:14px}
+.tbl-wrap{overflow:auto;border:1px solid var(--line)}
+table.dt{width:100%;border-collapse:collapse;min-width:880px}
+table.dt th{font:600 9.5px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--faint);
+  text-align:left;padding:12px 15px;border-bottom:1px solid var(--line);position:sticky;top:58px;background:#101215;z-index:2}
+table.dt td{padding:13px 15px;border-bottom:1px solid var(--line2);font-size:13.5px;vertical-align:top}
+table.dt tbody tr{cursor:pointer;transition:background .15s}
+table.dt tbody tr:hover{background:#14171b}
+table.dt td.n{font:600 12px var(--mono);color:var(--acc);white-space:nowrap}
+table.dt td.cat{white-space:nowrap;color:var(--muted);font-size:12px}
+table.dt td.cat i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:8px;vertical-align:1px}
+table.dt td .spec{font:400 11.5px var(--mono);color:var(--muted);display:block;margin-top:3px}
+
+/* Marco legal */
+.risk{display:flex;gap:44px;align-items:flex-start;flex-wrap:wrap;margin-bottom:52px}
+.stamp{border:3px double var(--ok);color:var(--ok);padding:20px 30px;transform:rotate(-2.5deg);
+  font:700 27px/1.1 var(--disp);letter-spacing:.08em;text-transform:uppercase;text-align:center;flex:none}
+.stamp small{display:block;font:600 9px var(--mono);letter-spacing:.22em;margin-top:10px;color:var(--muted)}
+.risk-just{flex:1;min-width:300px}
+.risk-just ul{list-style:none}
+.risk-just li{padding:11px 0;border-top:1px solid var(--line2);color:#c9c4b8;font-size:14px;display:grid;grid-template-columns:22px 1fr;gap:10px}
+.risk-just li::before{content:"—";color:var(--acc);font-weight:600}
+.lblock{margin-bottom:56px}
+.lblock h3{font:600 13px var(--disp);text-transform:uppercase;letter-spacing:.12em;color:var(--acc);margin-bottom:6px}
+.lblock .lsub{font:500 10px var(--mono);letter-spacing:.14em;color:var(--faint);margin-bottom:18px}
+.dl{border-top:1px solid var(--line2)}
+.dl>div{display:grid;grid-template-columns:290px 1fr;gap:22px;padding:15px 0;border-bottom:1px solid var(--line2)}
+.dl dt{font:600 13px var(--disp);text-transform:uppercase;letter-spacing:.03em}
+.dl dd{color:#b8b3a6;font-size:13.5px}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:60px}
+.two-col p{color:#c9c4b8;font-size:14.5px;margin-bottom:12px}
+
+/* Seguridad */
+.sec-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:70px}
+.secgroup{display:grid;grid-template-columns:150px 1fr;gap:18px;padding:22px 0;border-top:1px solid var(--line2)}
+.secgroup:first-child{border-top:none;padding-top:4px}
+.secgroup h4{font:600 11px var(--mono);letter-spacing:.18em;color:var(--acc)}
+.secgroup ul{list-style:none;display:grid;gap:9px}
+.secgroup li{color:#c9c4b8;font-size:13.5px;display:grid;grid-template-columns:16px 1fr;gap:8px}
+.secgroup li::before{content:"—";color:var(--acc)}
+.cont-hint{font:500 10px var(--mono);letter-spacing:.1em;color:var(--faint);margin:0 0 14px}
+table.ct td{font-size:13px}
+table.ct td b{color:var(--ink)}
+table.ct td .resp{font:500 10px var(--mono);color:var(--acc);letter-spacing:.08em;display:block;margin-top:5px}
+
+/* Footer */
+footer{border-top:1px solid var(--line);padding:48px 0 64px}
+.f-grid2{display:flex;justify-content:space-between;gap:44px;flex-wrap:wrap}
+.f-col b{display:block;font:700 15px var(--disp);letter-spacing:.05em}
+.f-col b em{color:var(--acc);font-style:normal}
+.f-col p{font-size:12.5px;color:var(--muted);max-width:330px;margin-top:10px}
+.f-col .mono{font:400 10.5px/2 var(--mono);color:var(--faint);letter-spacing:.06em;margin-top:10px}
+.f-col .mono b{font:600 10.5px var(--mono);color:var(--muted);letter-spacing:.06em}
+
+/* Responsive */
+@media(max-width:1020px){
+  .f-grid,.two-col,.sec-grid{grid-template-columns:1fr;gap:48px}
+  .layer{grid-template-columns:1fr;gap:16px}
+  .dl>div{grid-template-columns:1fr;gap:6px}
+}
+@media(max-width:760px){
+  .brand span{display:none}
+  .stage{min-height:560px}
+  .hero-head{top:20px;left:20px}
+  .console{left:20px;bottom:180px;width:min(320px,80vw)}
+  .hud{gap:14px;padding:12px 20px 16px}
+  .hint{display:none}
+  .cue{display:none}
+  #inspector{top:auto;left:12px;right:12px;bottom:150px;width:auto;max-height:46vh;transform:translateY(calc(100% + 170px))}
+  #inspector.open{transform:none}
+  .fhead{grid-template-columns:44px 1fr 30px}
+  .fhead .fc{display:none}
+  .fdesc{padding-left:4px}
+  .secgroup{grid-template-columns:1fr}
+  section{padding:70px 0}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<nav>
+  <a class="brand" href="#modelo" style="text-decoration:none">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+      <rect x="4" y="7" width="16" height="12" rx="3"/><circle cx="9.5" cy="13" r="1.4" fill="currentColor" stroke="none"/>
+      <circle cx="14.5" cy="13" r="1.4" fill="currentColor" stroke="none"/><path d="M12 7V4"/><circle cx="12" cy="3" r="1.2" fill="currentColor" stroke="none"/>
+    </svg>
+    <div><b>TOROGOZ <em>VF-1</em></b><span>VERIFICADOR DE FACTURACIÓN ELECTRÓNICA</span></div>
+  </a>
+  <div class="nav-links">
+    <a href="#modelo">MODELO 3D</a><a href="#ficha">FICHA</a><a href="#funciones">FUNCIONES</a>
+    <a href="#tecnologia">TECNOLOGÍA</a><a href="#componentes">COMPONENTES</a>
+    <a href="#legal">MARCO LEGAL</a><a href="#seguridad">SEGURIDAD</a>
+  </div>
+  <div class="nav-live"><i></i>3D · EN LÍNEA</div>
+</nav>
+
+<!-- ============ VISOR 3D ============ -->
+<header class="stage" id="modelo">
+  <div id="c3d"></div>
+  <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+  <div id="labels"></div>
+
+  <div class="hero-head">
+    <div class="kicker">MODELO DIGITAL TRIDIMENSIONAL · FASE III</div>
+    <h1>TOROGOZ <em>VF-1</em></h1>
+    <p class="sub">Robot de servicio para la lectura, verificación criptográfica y sellado de facturas electrónicas, diseñado para el régimen de facturación de El Salvador.</p>
+    <div class="meta">
+      <span class="m-chip">CATEGORÍA: ROBOT DE SERVICIO</span>
+      <span class="m-chip">RIESGO: MÍNIMO</span>
+      <span class="m-chip">ART. 4 · LEY DE TECNOLOGÍA ROBÓTICA</span>
+      <span class="m-chip">EL SALVADOR</span>
+    </div>
+  </div>
+
+  <div class="console">
+    <div class="c-head"><span class="c-dot" id="cDot"></span><span id="cStatus">SISTEMA LISTO — ESPERANDO COMPROBANTE</span></div>
+    <div id="cLog"></div>
+  </div>
+
+  <div class="hint" id="hint">ARRASTRA PARA ROTAR · RUEDA PARA ACERCAR · TOCA UNA PIEZA PARA VER SU FICHA</div>
+  <a class="cue" href="#ficha">
+    FICHA TÉCNICA
+    <svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 3l4 4 4-4"/></svg>
+  </a>
+
+  <div class="hud">
+    <div class="hud-g">
+      <span class="hud-l">VISTA</span>
+      <div class="hud-b" id="viewsBtns">
+        <button class="btn" data-v="libre">3/4</button>
+        <button class="btn" data-v="frontal">FRONTAL</button>
+        <button class="btn" data-v="lateral">LATERAL</button>
+        <button class="btn" data-v="posterior">POSTERIOR</button>
+        <button class="btn" data-v="superior">SUPERIOR</button>
+      </div>
+    </div>
+    <div class="hud-g">
+      <span class="hud-l">MODOS</span>
+      <div class="hud-b">
+        <button class="btn on" id="btnLabels">ETIQUETAS</button>
+        <button class="btn on" id="btnRot">ROTACIÓN</button>
+        <button class="btn" id="btnExp">EXPLOSIONADA</button>
+      </div>
+    </div>
+    <div class="hud-g grow"></div>
+    <div class="hud-g">
+      <span class="hud-l">DEMOSTRACIÓN</span>
+      <div class="hud-b">
+        <button class="btn primary" id="scanBtn">SIMULAR ESCANEO DE FACTURA</button>
+      </div>
+    </div>
+  </div>
+
+  <aside id="inspector">
+    <div class="ins-head">
+      <span id="insNum">PIEZA 00 / 19</span>
+      <button id="insClose" aria-label="Cerrar">
+        <svg width="11" height="11" viewBox="0 0 11 11" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 1l9 9M10 1l-9 9"/></svg>
+      </button>
+    </div>
+    <div class="ins-body">
+      <span id="insCat">PERCEPCIÓN</span>
+      <h3 id="insName">—</h3>
+      <p id="insDesc">—</p>
+      <div class="ins-dl">
+        <div><dt>COMPONENTE</dt><dd id="insComp">—</dd></div>
+        <div><dt>MATERIAL</dt><dd id="insMat">—</dd></div>
+        <div><dt>FUNCIÓN ASOC.</dt><dd id="insFn">—</dd></div>
+      </div>
+      <div class="ins-note">PIEZA DEL MODELO DIGITAL · FASE III DEL PROYECTO</div>
+    </div>
+  </aside>
+
+  <div id="loader"><div class="l-in">
+    <b>TOROGOZ <em>VF-1</em></b>
+    <div class="l-bar"><i></i></div>
+    <span>CARGANDO MODELO 3D…</span>
+  </div></div>
+</header>
+
+<main>
+
+<!-- ============ 01 FICHA ============ -->
+<section id="ficha">
+  <div class="wrap">
+    <div class="s-head">
+      <div class="s-kick">01 — FASE I <span>/ DISEÑO Y DESCRIPCIÓN</span></div>
+      <h2>Ficha técnica del prototipo</h2>
+      <p>Hoja de datos del robot TOROGOZ VF-1: nombre comercial, descripción general, sector objetivo y la necesidad que atiende. El nombre rinde homenaje al torogoz, ave nacional de El Salvador.</p>
+    </div>
+    <div class="f-grid">
+      <div>
+        <h3>Nombre comercial</h3>
+        <p><strong>TOROGOZ VF-1</strong> — «Verificador de Facturación, serie 1». Denominación propuesta para su identificación en el mercado salvadoreño.</p>
+        <h3>Descripción general</h3>
+        <p>TOROGOZ VF-1 es un robot de servicio móvil de interior (altura 1.28 m con antena, base de 0.60 m de diámetro, 38 kg) construido sobre un chasis de acero con tres ruedas omnidireccionales. Su cuerpo superior aloja un módulo de visión estéreo con dos cámaras y un emisor láser de línea, un panel táctil de operador de 7 pulgadas, una bandeja de alimentación de documentos y un brazo articulado con cabezal OCR. En el interior se integran un módulo de cómputo con acelerador de IA, una impresora térmica de validación y una batería intercambiable de 8 horas.</p>
+        <p>El robot se desplaza de forma autónoma entre puestos de atención, lee cualquier comprobante electrónico —impreso o en pantalla—, valida su sello digital, consulta el estado del emisor en línea y estampa físicamente un sello de verificación con QR de trazabilidad. Un ciclo completo toma menos de 10 segundos.</p>
+        <h3>Problema o necesidad que resuelve</h3>
+        <ul class="prob">
+          <li>Comprobantes falsificados o alterados que circulan como soporte contable y de gastos en comercios e instituciones.</li>
+          <li>Verificación manual lenta y propensa a errores: transcribir a mano el código de generación de 32 caracteres para consultarlo en línea.</li>
+          <li>Las pequeñas y medianas empresas carecen de herramientas accesibles para auditar los comprobantes que reciben a diario.</li>
+          <li>La normativa de facturación electrónica exige validar y conservar comprobantes; los errores exponen a sanciones y pérdidas.</li>
+        </ul>
+        <h3>Sector al que se dirige</h3>
+        <div class="sectors">
+          <span class="stag">Comercio y retail</span><span class="stag">Contadurías y despachos</span>
+          <span class="stag">Cooperativas y bancos</span><span class="stag">Hoteles y restaurantes</span>
+          <span class="stag">Instituciones públicas</span><span class="stag">Logística y aduanas</span>
+          <span class="stag">Mesas de partes empresariales</span>
+        </div>
+      </div>
+      <div>
+        <div class="spec">
+          <div class="spec-bar"><span>HOJA DE DATOS</span><b>REV 1.0 · 2025</b></div>
+          <table>
+            <tr><td>ALTURA (CON ANTENA)</td><td>1.28 m</td></tr>
+            <tr><td>DIÁMETRO DE BASE</td><td>0.60 m</td></tr>
+            <tr><td>PESO</td><td>38 kg</td></tr>
+            <tr><td>VELOCIDAD MÁX.</td><td>1.2 m/s</td></tr>
+            <tr><td>AUTONOMÍA</td><td>8 h (batería LiFePO₄ 960 Wh)</td></tr>
+            <tr><td>CICLO DE VERIFICACIÓN</td><td>&lt; 10 s por comprobante</td></tr>
+            <tr><td>RITMO DE LECTURA</td><td>hasta 12 comprobantes/min</td></tr>
+            <tr><td>CONECTIVIDAD</td><td>5G · Wi-Fi 6 · Bluetooth 5.3</td></tr>
+            <tr><td>ENTORNO DE OPERACIÓN</td><td>interior · 0 – 40 °C · IP54</td></tr>
+            <tr><td>IDIOMA DE INTERFAZ</td><td>español (voz + táctil)</td></tr>
+            <tr><td>REFERENCIA DE DISEÑO</td><td>ISO 13482 (robots de servicio)</td></tr>
+          </table>
+        </div>
+        <div class="blueprint">
+          <svg viewBox="0 0 660 372" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Vistas técnica frontal y lateral del robot">
+            <defs>
+              <marker id="ah" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M0 0L10 5L0 10z" fill="#FF5A1F"/>
+              </marker>
+            </defs>
+            <line x1="20" y1="332" x2="640" y2="332" stroke="#2A2D33" stroke-width="1"/>
+            <!-- Alzado frontal -->
+            <g stroke="#8B8F97" fill="#1A1D21" stroke-width="1.4">
+              <line x1="165" y1="86" x2="165" y2="46" stroke="#8B8F97"/><circle cx="165" cy="43" r="3.5" fill="#FF5A1F" stroke="none"/>
+              <rect x="118" y="86" width="64" height="50" rx="11"/>
+              <rect x="126" y="96" width="48" height="22" rx="6" fill="#0B0C0E"/>
+              <circle cx="140" cy="107" r="4.5" fill="#FF5A1F" stroke="none"/><circle cx="160" cy="107" r="4.5" fill="#FF5A1F" stroke="none"/>
+              <rect x="143" y="136" width="14" height="9" />
+              <rect x="110" y="145" width="80" height="94" rx="13"/>
+              <rect x="127" y="158" width="46" height="32" rx="3" fill="#0B0C0E"/>
+              <circle cx="150" cy="202" r="4" fill="#FF5A1F" stroke="none"/>
+              <path d="M122 216 L178 216 L188 234 L112 234 Z"/>
+              <path d="M190 158 L214 194" stroke-width="2"/><circle cx="214" cy="194" r="4" fill="#8B8F97"/>
+              <path d="M214 194 L206 230" stroke-width="2"/><rect x="197" y="228" width="18" height="16" rx="3"/>
+              <path d="M110 158 L86 194" stroke-width="2"/><circle cx="86" cy="194" r="4" fill="#8B8F97"/>
+              <path d="M86 194 L94 230" stroke-width="2"/><rect x="85" y="228" width="18" height="16" rx="3"/>
+              <rect x="98" y="252" width="104" height="38" rx="10"/>
+              <line x1="98" y1="262" x2="202" y2="262" stroke="#C7451B" stroke-width="3"/>
+              <circle cx="122" cy="288" r="12"/><circle cx="178" cy="288" r="12"/>
+            </g>
+            <!-- Cotas frontal -->
+            <g stroke="#FF5A1F" stroke-width="1" fill="none">
+              <line x1="232" y1="43" x2="232" y2="300" marker-start="url(#ah)" marker-end="url(#ah)"/>
+              <line x1="222" y1="43" x2="242" y2="43"/><line x1="222" y1="300" x2="242" y2="300"/>
+              <line x1="98" y1="316" x2="202" y2="316" marker-start="url(#ah)" marker-end="url(#ah)"/>
+              <line x1="98" y1="306" x2="98" y2="326"/><line x1="202" y1="306" x2="202" y2="326"/>
+            </g>
+            <g fill="#FF5A1F" font-family="IBM Plex Mono, monospace" font-size="12">
+              <text x="244" y="172">1.28 m</text><text x="129" y="346">0.60 m</text>
+              <text x="112" y="36" >ALZADO FRONTAL</text>
+            </g>
+            <!-- Perfil lateral -->
+            <g stroke="#8B8F97" fill="#1A1D21" stroke-width="1.4">
+              <rect x="496" y="76" width="13" height="10" fill="#2B2F34"/>
+              <rect x="470" y="86" width="40" height="50" rx="10"/>
+              <rect x="476" y="96" width="28" height="22" rx="5" fill="#0B0C0E"/>
+              <circle cx="485" cy="107" r="3.5" fill="#FF5A1F" stroke="none"/><circle cx="496" cy="107" r="3.5" fill="#FF5A1F" stroke="none"/>
+              <rect x="483" y="136" width="14" height="9"/>
+              <rect x="458" y="145" width="64" height="94" rx="13"/>
+              <rect x="470" y="158" width="40" height="30" rx="3" fill="#0B0C0E"/>
+              <path d="M522 216 L522 232 L556 232 L556 224 Z"/>
+              <rect x="448" y="244" width="12" height="28" rx="3" fill="#2B2F34"/>
+              <rect x="452" y="252" width="76" height="38" rx="10"/>
+              <line x1="452" y1="262" x2="528" y2="262" stroke="#C7451B" stroke-width="3"/>
+              <circle cx="470" cy="288" r="12"/><circle cx="510" cy="288" r="12"/>
+            </g>
+            <g stroke="#FF5A1F" stroke-width="1" fill="none">
+              <line x1="576" y1="76" x2="576" y2="300" marker-start="url(#ah)" marker-end="url(#ah)"/>
+              <line x1="566" y1="76" x2="586" y2="76"/><line x1="566" y1="300" x2="586" y2="300"/>
+              <line x1="452" y1="316" x2="528" y2="316" marker-start="url(#ah)" marker-end="url(#ah)"/>
+              <line x1="452" y1="306" x2="452" y2="326"/><line x1="528" y1="306" x2="528" y2="326"/>
+            </g>
+            <g fill="#FF5A1F" font-family="IBM Plex Mono, monospace" font-size="12">
+              <text x="588" y="190">1.28 m</text><text x="464" y="346">0.60 m</text>
+              <text x="464" y="36">PERFIL LATERAL</text>
+            </g>
+          </svg>
+          <div class="bp-cap"><span>VISTAS COMPLEMENTARIAS · ESQUEMA DE PROPORCIONES</span><span>ESC 1:10 APROX.</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 02 FUNCIONES ============ -->
+<section id="funciones">
+  <div class="wrap">
+    <div class="s-head">
+      <div class="s-kick">02 — FASE I <span>/ FUNCIONES DEL ROBOT</span></div>
+      <h2>Qué hace, paso a paso</h2>
+      <p>El ciclo de verificación completa ocho pasos en menos de diez segundos, íntegramente sobre el módulo de cómputo interno. Cada función está vinculada a las piezas del modelo 3D que la hacen posible.</p>
+    </div>
+    <div class="pipe"><div class="pipe-track" id="pipeTrack"></div></div>
+    <div class="flist" id="flist"></div>
+  </div>
+</section>
+
+<!-- ============ 03 TECNOLOGÍA ============ -->
+<section id="tecnologia">
+  <div class="wrap">
+    <div class="s-head">
+      <div class="s-kick">03 — FASE I <span>/ TECNOLOGÍAS UTILIZADAS</span></div>
+      <h2>Arquitectura tecnológica</h2>
+      <p>Cuatro capas: percepción física, cómputo e inteligencia artificial en el borde, datos e integración con el Estado, y comunicación segura. La imagen del comprobante nunca sale del robot.</p>
+    </div>
+    <div id="layers"></div>
+    <div class="std"><b>Estándares y técnicas considerados:</b> ISO 13482 (robots de servicio personal) · ISO/IEC 27001 (gestión de seguridad de la información) · AES-256 en reposo · TLS 1.3 en tránsito · firmas digitales PKI · hash encadenado SHA-256 · OCR por redes Transformer (TrOCR) · SLAM con LiDAR.</div>
+  </div>
+</section>
+
+<!-- ============ 04 COMPONENTES ============ -->
+<section id="componentes">
+  <div class="wrap">
+    <div class="s-head">
+      <div class="s-kick">04 — FASE III <span>/ PIEZAS Y COMPONENTES</span></div>
+      <h2>Inventario de 19 piezas</h2>
+      <p>Cada pieza del modelo 3D aparece aquí con su función dentro del diseño y su especificación o material. Las numeraciones son las mismas que ves como etiquetas sobre el modelo.</p>
+    </div>
+    <div class="legend" id="legend"></div>
+    <p class="tbl-hint">HAZ CLIC EN CUALQUIER FILA PARA UBICAR LA PIEZA EN EL MODELO 3D ↑</p>
+    <div class="tbl-wrap">
+      <table class="dt">
+        <thead><tr><th>N°</th><th>PIEZA</th><th>CATEGORÍA</th><th>FUNCIÓN EN EL DISEÑO</th><th>ESPECIFICACIÓN / MATERIAL</th></tr></thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 05 MARCO LEGAL ============ -->
+<section id="legal">
+  <div class="wrap">
+    <div class="s-head">
+      <div class="s-kick">05 — FASE II <span>/ ANÁLISIS JURÍDICO</span></div>
+      <h2>Marco legal y cumplimiento</h2>
+      <p>Clasificación de riesgo, disposiciones aplicables, registro y supervisión, y protección de datos conforme a la Ley de Tecnología Robótica de El Salvador y la normativa conexa.</p>
+    </div>
+
+    <div class="lblock">
+      <h3>5.1 · Clasificación de riesgo</h3>
+      <div class="lsub">ART. 4 · LEY DE TECNOLOGÍA ROBÓTICA — CATEGORÍA Y NIVEL</div>
+      <div class="risk">
+        <div class="stamp">Riesgo mínimo<small>ROBOT DE SERVICIO · USO COMERCIAL / OFIMÁTICO</small></div>
+        <div class="risk-just">
+          <ul>
+            <li>No aplica fuerza ni manipulación física sobre personas, animales o bienes ajenos: su interacción física se limita a papel.</li>
+            <li>No toma decisiones trascendentes de forma autónoma: todo veredicto puede ser revisado y revertido por una persona (supervisión humana por diseño).</li>
+            <li>Opera a velocidad limitada (1.2 m/s) en espacios delimitados, con detección redundante de obstáculos y paro de emergencia físico.</li>
+            <li>Tratamiento de datos minimizado: la imagen del comprobante se destruye al extraer los campos; no se identifican personas.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="lblock">
+      <h3>5.2 · Cumplimiento legal</h3>
+      <div class="lsub">DISPOSICIONES APLICABLES Y FORMA DE SATISFACERLAS</div>
+      <dl class="dl">
+        <div><dt>Categorización y registro (Art. 4)</dt><dd>Inscripción como robot de servicio ante la autoridad competente antes de operar comercialmente, manteniendo la información técnica disponible para supervisión.</dd></div>
+        <div><dt>Seguridad de operación</dt><dd>Paro de emergencia tipo seta, parachoques con sensor de contacto, velocidad limitada y percepción redundante (LiDAR + ultrasonido) conforme a las buenas prácticas de ISO 13482.</dd></div>
+        <div><dt>Transparencia e identificación</dt><dd>Placa de identificación visible, anillo LED de estado y comunicación clara de su condición de robot a las personas con las que interactúa.</dd></div>
+        <div><dt>Trazabilidad</dt><dd>Bitácora inalterable con hash encadenado SHA-256 de cada actuación, conservada según los plazos de la normativa fiscal aplicable.</dd></div>
+        <div><dt>Facturación electrónica y fiscal</dt><dd>Interoperabilidad con los servicios de la DGII y el FESV conforme a la normativa de facturación electrónica; conservación de comprobantes según el Código de Comercio.</dd></div>
+        <div><dt>Delitos informáticos</dt><dd>Hardening del sistema embebido, firmware firmado y plan de respuesta a incidentes alineado con la Ley Especial contra Delitos Informáticos.</dd></div>
+      </dl>
+    </div>
+
+    <div class="lblock">
+      <h3>5.3 · Registro y supervisión</h3>
+      <div class="lsub">AUTORIDADES COMPETENTES SEGÚN EL OBJETO DEL ROBOT</div>
+      <div class="two-col">
+        <div>
+          <p><strong>Registro nacional de robots.</strong> Conforme a la Ley de Tecnología Robótica, el prototipo se inscribirá ante la autoridad competente que la ley designe, como condición previa a su operación comercial, presentando la ficha técnica, la clasificación de riesgo y el plan de contingencia.</p>
+          <p><strong>DGII · Ministerio de Hacienda.</strong> Por su objeto, se coordinará la interoperabilidad de consultas en línea del estado de emisores y documentos, conforme al régimen de facturación electrónica vigente.</p>
+        </div>
+        <div>
+          <p><strong>Centro Nacional de Registros.</strong> Registro de la marca comercial «TOROGOZ VF-1» ante la oficina de propiedad intelectual, para proteger la denominación en el mercado.</p>
+          <p><strong>Supervisión operativa.</strong> Responsable técnico designado, póliza de responsabilidad civil, mantenimiento preventivo documentado y auditorías internas periódicas que respalden la supervisión de la autoridad.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="lblock" style="margin-bottom:0">
+      <h3>5.4 · Protección de datos personales</h3>
+      <div class="lsub">PRIVACIDAD, CONFIDENCIALIDAD Y SEGURIDAD DE LA INFORMACIÓN</div>
+      <dl class="dl">
+        <div><dt>Minimización</dt><dd>Solo se extraen los campos del comprobante; la imagen se destruye al finalizar el ciclo y jamás se envía a la nube. No se recopilan datos biométricos.</dd></div>
+        <div><dt>Cifrado</dt><dd>AES-256 en reposo y TLS 1.3 en tránsito; claves custodiadas en módulo seguro del propio equipo.</dd></div>
+        <div><dt>Retención y supresión</dt><dd>Retención configurable según la normativa fiscal, con borrado programado verificado y certificable.</dd></div>
+        <div><dt>Control de acceso</dt><dd>Roles diferenciados (RBAC) para operador, técnico y auditoría, con bitácora de accesos inviolable.</dd></div>
+        <div><dt>Derechos de las personas</dt><dd>Atención de derechos de acceso, rectificación y supresión por el responsable designado, con aviso de privacidad visible en el panel del robot.</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 06 SEGURIDAD Y CONTINGENCIA ============ -->
+<section id="seguridad">
+  <div class="wrap">
+    <div class="s-head">
+      <div class="s-kick">06 — FASE II <span>/ MEDIDAS DE SEGURIDAD Y PLAN DE CONTINGENCIA</span></div>
+      <h2>Seguridad y respuesta a incidentes</h2>
+      <p>Controles técnicos, físicos y administrativos para prevenir daños a personas, bienes, sistemas y entorno; y protocolo de actuación ante fallas técnicas, errores, ciberataques o interrupciones.</p>
+    </div>
+    <div class="sec-grid">
+      <div>
+        <div class="secgroup">
+          <h4>TÉCNICAS</h4>
+          <ul>
+            <li>Firmware firmado criptográficamente y arranque verificado</li>
+            <li>Actualizaciones OTA con verificación de firma</li>
+            <li>Cifrado extremo a extremo y aislamiento de segmentos OT/IT</li>
+            <li>Hardening del sistema embebido y superficie de ataque mínima</li>
+            <li>Bitácora hash-encadenada inalterable</li>
+          </ul>
+        </div>
+        <div class="secgroup">
+          <h4>FÍSICAS</h4>
+          <ul>
+            <li>Botón de paro de emergencia tipo seta (corte físico)</li>
+            <li>Parachoques perimetral con sensor de contacto</li>
+            <li>Velocidad limitada y detección redundante de obstáculos</li>
+            <li>Gabinete IP54 y estación de acoplamiento con bloqueo</li>
+            <li>LiDAR a altura de detección de personas</li>
+          </ul>
+        </div>
+        <div class="secgroup">
+          <h4>ADMINISTRATIVAS</h4>
+          <ul>
+            <li>Responsable técnico designado y personal capacitado</li>
+            <li>Manuales de operación y mantenimiento preventivo</li>
+            <li>Auditorías internas periódicas documentadas</li>
+            <li>Protocolo de incidentes con escalamiento definido</li>
+            <li>Póliza de responsabilidad civil en vigor</li>
+          </ul>
+        </div>
+      </div>
+      <div>
+        <p class="cont-hint">PROTOCOLO DE ACTUACIÓN ANTE FALLAS E INCIDENTES</p>
+        <div class="tbl-wrap">
+          <table class="dt ct">
+            <thead><tr><th>ESCENARIO</th><th>PROTOCOLO DE RESPUESTA</th></tr></thead>
+            <tbody>
+              <tr><td><b>Falla del escáner OCR</b></td><td>Conmutación automática a lectura por visión estéreo; generación de ticket técnico; continúa en modo asistido sin detener el servicio.<span class="resp">RESPONSABLE: TÉCNICO DE GUARDIA</span></td></tr>
+              <tr><td><b>Error de software / veredicto dudoso</b></td><td>Reinicio controlado; el documento se retiene en bandeja y se deriva a revisión manual; incidente registrado en bitácora.<span class="resp">RESPONSABLE: OPERADOR DESIGNADO</span></td></tr>
+              <tr><td><b>Ciberataque o compromiso</b></td><td>Aislamiento de red en modo «fail-closed»; notificación al responsable y a la autoridad competente; restauración desde bitácora verificada.<span class="resp">RESPONSABLE: OFICIAL DE SEGURIDAD</span></td></tr>
+              <tr><td><b>Pérdida de conectividad</b></td><td>Modo diferido: validación criptográfica local y cola de consultas a DGII que se procesan al restablecerse el enlace.<span class="resp">RESPONSABLE: SISTEMA (AUTOMÁTICO)</span></td></tr>
+              <tr><td><b>Falla de energía</b></td><td>Alerta sonora y visual; retorno autónomo a la estación de acoplamiento; el documento en curso se retiene de forma segura.<span class="resp">RESPONSABLE: SISTEMA (AUTOMÁTICO)</span></td></tr>
+              <tr><td><b>Incidente con una persona</b></td><td>Paro de emergencia; retención del evento en bitácora; protocolo de notificación y revisión inmediata del entorno operativo.<span class="resp">RESPONSABLE: CUALQUIER PERSONA / OPERADOR</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap f-grid2">
+    <div class="f-col">
+      <b>TOROGOZ <em>VF-1</em></b>
+      <p>Robot verificador de facturación electrónica · modelo digital tridimensional interactivo construido con Three.js, sin backend y de archivo único.</p>
+    </div>
+    <div class="f-col">
+      <div class="mono"><b>TRABAJO ACADÉMICO</b></div>
+      <div class="mono">UNIVERSIDAD GERARDO BARRIOS · FACULTAD DE CIENCIA Y TECNOLOGÍA<br>ING. SISTEMAS Y REDES · DERECHO EMPRESARIAL E INFORMÁTICO<br>TRABAJO EN EQUIPO — 5 INTEGRANTES</div>
+    </div>
+    <div class="f-col">
+      <div class="mono"><b>ENLACE PÚBLICO DEL MODELO 3D (FASE III)</b></div>
+      <div class="mono">ESTE SITIO CONSTITUYE EL ENLACE DE VISUALIZACIÓN<br>ALOJADO EN GITHUB PAGES · ACCESO LIBRE SIN PERMISOS</div>
+    </div>
+  </div>
+</footer>
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+  }
+}
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+/* ================= DATOS ================= */
+const CATS={
+  'Percepción':'#FF5A1F','Manipulación':'#D98E4A','Cómputo':'#A5B0BD','Energía':'#EBC24A',
+  'Estructura':'#8A8878','Conectividad':'#4FA8A5','Seguridad':'#E2543E','Interacción':'#57C97B'
+};
+const pad=n=>String(n).padStart(2,'0');
+
+const DEFS=[
+{id:'vision',n:1,name:'Módulo de visión estéreo',cat:'Percepción',comp:'2 × cámara global-shutter 12 MP + proyector IR',mat:'Carcasa ABS-PC · lentes de vidrio',fn:'F1 · Lectura óptica universal',s:'Captura el comprobante impreso o en pantalla y corrige su geometría.',d:'Es el «rostro» del robot: dos cámaras sincronizadas fotografían el comprobante —impreso o mostrado en un teléfono— mientras el proyector infrarrojo reconstruye la geometría del documento. Esto permite corregir perspectiva, pliegues y reflejos antes de entregar la imagen al motor OCR.'},
+{id:'laser',n:2,name:'Emisor de línea láser',cat:'Percepción',comp:'Diodo láser de línea 650 nm · clase 2',mat:'Aluminio · ventana de policarbonato',fn:'F1 · Lectura óptica universal',s:'Proyecta una línea estructurada para medir curvatura e inclinación del papel.',d:'Durante el escaneo proyecta una línea de luz estructurada sobre el documento. Con ella el robot mide la curvatura e inclinación del papel y ajusta el enfoque de las cámaras, garantizando una lectura nítida incluso con comprobantes arrugados o gastados.'},
+{id:'antena',n:3,name:'Antena de comunicaciones 5G / Wi-Fi 6',cat:'Conectividad',comp:'Módulo 5G · Wi-Fi 6 · Bluetooth 5.3',mat:'Mástil PA-GF30 · punta LED indicadora',fn:'F3 · Consulta en línea',s:'Enlace cifrado con DGII/FESV, telemetría y actualizaciones OTA.',d:'Mantiene la comunicación cifrada del robot con los servicios en línea de la DGII y del FESV para consultar el estado de emisores y documentos. También transporta la telemetría de operación y las actualizaciones de firmware firmadas (OTA).'},
+{id:'neck',n:4,name:'Cuello servoarticulado (2 GDL)',cat:'Estructura',comp:'Servos industriales · pan / tilt',mat:'Aluminio anodizado',fn:'F1 · Lectura óptica universal',s:'Orienta el módulo de visión hacia la bandeja, el usuario o la ruta.',d:'Orienta la cabeza en dos ejes para enfocar la bandeja de documentos, seguir al usuario durante la interacción o revisar la zona de desplazamiento antes de moverse. Su movimiento suave y de recorrido limitado forma parte del diseño seguro del robot.'},
+{id:'panel',n:5,name:'Panel táctil de operador (7″)',cat:'Interacción',comp:'Pantalla táctil 7″ · 1000 nits',mat:'Vidrio templado 2.5D',fn:'F8 · Interacción accesible',s:'Interfaz principal: estado, configuración, modo manual y reportes.',d:'Es la interfaz con la persona usuaria: muestra el avance de cada verificación, permite configurar el equipo, activar el modo manual asistido y exportar reportes. Incluye guía por voz en español para usuarios con baja visión.'},
+{id:'ledring',n:6,name:'Anillo LED de estado',cat:'Interacción',comp:'24 LED RGB direccionables',mat:'Difusor de policarbonato',fn:'F8 · Interacción accesible',s:'Semáforo del ciclo: ámbar = procesando · verde = válido · rojo = alerta.',d:'Anillo luminoso visible desde cualquier ángulo que comunica el estado del robot sin necesidad de leer la pantalla: ámbar mientras procesa, verde cuando el comprobante es válido y rojo ante una alerta o anomalía.'},
+{id:'qr',n:7,name:'Lector QR dedicado',cat:'Percepción',comp:'Cámara macro 8 MP + iluminación IR',mat:'Lente de vidrio · ABS-PC',fn:'F2 · Verificación criptográfica',s:'Decodifica el código de generación impreso en el comprobante.',d:'Cámara macro especializada que lee el código QR impreso en los comprobantes electrónicos salvadoreños. De él se extrae el código de generación, insumo básico de la verificación criptográfica del documento.'},
+{id:'tray',n:8,name:'Bandeja de alimentación de documentos',cat:'Estructura',comp:'Rieles guía + sensor de presencia IR',mat:'Aluminio anodizado · ABS',fn:'F1 · Lectura óptica universal',s:'Recibe y centra el comprobante; sus sensores disparan el escaneo.',d:'Superficie inclinada donde se deposita el comprobante. Los rieles centran el papel y el sensor de presencia detecta su llegada, disparando automáticamente el ciclo de verificación sin botones de por medio.'},
+{id:'armocr',n:9,name:'Brazo articulado con cabezal OCR',cat:'Manipulación',comp:'Brazo de 3 GDL + cámara lineal',mat:'Aluminio · articulaciones de acero',fn:'F1 · Lectura óptica universal',s:'Escanea el documento línea a línea con cámara lineal de alta resolución.',d:'Extiende el alcance de lectura: un cabezal con cámara lineal recorre el documento línea a línea para un OCR de máxima fidelidad, alcanzando hasta 12 comprobantes por minuto incluso con impresiones de baja calidad.'},
+{id:'grip',n:10,name:'Pinza manipuladora de documentos',cat:'Manipulación',comp:'Pinza de 2 dedos con sensor de fuerza',mat:'Aluminio · dedos de TPU',fn:'F5 · Sello físico de validación',s:'Sujeta, voltea y expulsa el papel sin dañarlo.',d:'Manipula el documento durante el ciclo: lo voltea para verificar el reverso, lo alinea para el sellado y lo devuelve al finalizar. La realimentación de fuerza permite manejar papeles delicados o ya deteriorados.'},
+{id:'print',n:11,name:'Ranura de validación térmica',cat:'Interacción',comp:'Impresora térmica directa · 203 dpi',mat:'Chapa de acero · cabezal cerámico',fn:'F5 · Sello físico de validación',s:'Imprime el sello «VERIFICADO» con QR de trazabilidad.',d:'Al concluir una verificación exitosa, imprime sobre el comprobante un sello térmico «VERIFICADO» con fecha, hora y un código QR que enlaza con el registro correspondiente de la bitácora.'},
+{id:'lidar',n:12,name:'Sensor LiDAR 360°',cat:'Percepción',comp:'LiDAR de 360° · alcance 30 m',mat:'Carcasa de aluminio',fn:'F7 · Desplazamiento autónomo',s:'Mapea el entorno (SLAM) para desplazarse con seguridad.',d:'Su anillo giratorio escanea el entorno en 360° para construir el mapa de navegación (SLAM). Gracias a él, el robot se desplaza entre puestos de trabajo y esquiva obstáculos con anticipación.'},
+{id:'ultra',n:13,name:'Sensores ultrasónicos (×6)',cat:'Seguridad',comp:'Transductores de 40 kHz',mat:'Carcasa POM',fn:'F7 · Desplazamiento autónomo',s:'Detección redundante de obstáculos a nivel de suelo.',d:'Anillo de seis transductores que cubre el nivel del suelo: personas, maletas o mobiliario bajo que el LiDAR no alcanza a ver. Constituye una capa redundante de seguridad que detiene la marcha antes del contacto.'},
+{id:'chassis',n:14,name:'Chasis estructural + parachoques',cat:'Seguridad',comp:'Acero HSLA · parachoques con sensor de contacto',mat:'Acero · elastómero TPE',fn:'F7 · Desplazamiento autónomo',s:'Estructura portante; el parachoques corta motores al contacto.',d:'Columna vertebral del robot: aloja los módulos internos y soporta la estructura completa. El parachoques perimetral naranja integra un sensor de contacto que, ante el menor golpe, corta la potencia de los motores de inmediato.'},
+{id:'wheels',n:15,name:'Ruedas omnidireccionales + motores hub (×3)',cat:'Estructura',comp:'3 ruedas holonómicas con motor hub',mat:'Nylon · caucho de poliuretano',fn:'F7 · Desplazamiento autónomo',s:'Desplazamiento holonómico de 1.2 m/s entre estaciones.',d:'Tres ruedas holonómicas con motor integrado permiten desplazarse —y girar sobre el propio eje— a 1.2 m/s por pasillos y oficinas, y retornar de forma autónoma a la estación de acoplamiento para recarga.'},
+{id:'edge',n:16,name:'Módulo de cómputo Edge AI',cat:'Cómputo',comp:'SoC ARM + NPU de 32 TOPS · 16 GB RAM',mat:'Módulo disipado · IP54',fn:'F1 · F4 · F6',s:'OCR e inferencia de anomalías dentro del propio robot, sin nube.',d:'El cerebro del TOROGOZ: ejecuta localmente el motor OCR, las reglas de validación y el clasificador de anomalías. Al no depender de la nube para la inferencia, la imagen del comprobante nunca sale del robot.'},
+{id:'batt',n:17,name:'Batería LiFePO₄ intercambiable',cat:'Energía',comp:'Paquete de 960 Wh con BMS',mat:'Carcasa de aluminio',fn:'Alimentación del sistema',s:'8 horas de operación con intercambio en caliente.',d:'Alimenta 8 horas de operación continua. Al agotarse, el robot regresa solo a su estación de acoplamiento; en operación intensiva puede intercambiarse en caliente por una unidad cargada en menos de un minuto.'},
+{id:'charge',n:18,name:'Puerto de acoplamiento de carga',cat:'Energía',comp:'Contactos chapados + guía de alineación',mat:'Latón bañado en oro',fn:'Alimentación del sistema',s:'Conexión con la estación de acoplamiento de carga.',d:'Punto de contacto con la estación de acoplamiento. El robot se alinea automáticamente mediante la guía física y reporta de forma continua el estado de su batería al sistema de gestión.'},
+{id:'estop',n:19,name:'Botón de paro de emergencia',cat:'Seguridad',comp:'Paro tipo seta con retención mecánica',mat:'ABS · contactos de plata',fn:'Seguridad operativa',s:'Corte físico de la potencia de los actuadores de movimiento.',d:'Corta físicamente la alimentación de los motores de desplazamiento. Es el control de último recurso que la normativa de seguridad exige para robots que comparten espacio con personas.'}
+];
+const DEF=Object.fromEntries(DEFS.map(d=>[d.id,d]));
+
+const FUNCS=[
+{id:'F1',t:'Lectura óptica universal',c:'OCR',d:'Lee comprobantes impresos —incluso gastados, arrugados o con poca tinta— y también los mostrados en la pantalla de un teléfono, mediante un motor OCR basado en redes Transformer con corrección automática de perspectiva y reflejos. Procesa hasta 12 documentos por minuto.',p:[1,2,4,8,9,10]},
+{id:'F2',t:'Verificación criptográfica',c:'SEGURIDAD',d:'Decodifica el código de generación y valida el sello digital del comprobante contra las especificaciones del Firmador Electrónico de El Salvador (FESV). Esto descarta de inmediato facturas falsificadas o alteradas.',p:[7,16]},
+{id:'F3',t:'Consulta en línea del emisor',c:'INTEGRACIÓN',d:'Verifica en tiempo real ante la DGII el estado del NIT/NRC del emisor y la coherencia del documento, sobre un canal cifrado TLS 1.3 con caché local para no saturar el servicio.',p:[3,16]},
+{id:'F4',t:'Detección de anomalías (ML)',c:'INTELIGENCIA',d:'Un modelo de aprendizaje automático evalúa cada comprobante y su contexto: duplicados, montos fuera de patrón, series no consecutivas y fechas incoherentes. Devuelve un puntaje de riesgo explicable, no una caja negra.',p:[16]},
+{id:'F5',t:'Sello físico de validación',c:'SALIDA',d:'Cuando el veredicto es positivo, imprime sobre el documento un sello térmico «VERIFICADO» con fecha, hora y un QR que enlaza al registro en la bitácora. El papel vuelve a manos del usuario en segundos.',p:[10,11]},
+{id:'F6',t:'Bitácora de auditoría',c:'TRAZABILIDAD',d:'Cada verificación queda registrada con hash SHA-256 encadenado: un registro inalterable y exportable que facilita auditorías internas y requerimientos de la autoridad fiscal.',p:[16,5]},
+{id:'F7',t:'Desplazamiento autónomo seguro',c:'NAVEGACIÓN',d:'Se mueve entre puestos de atención y oficinas construyendo su propio mapa (SLAM) con LiDAR y sensores redundantes; regresa solo a su estación de acoplamiento cuando la batería baja del 15 %.',p:[12,13,14,15]},
+{id:'F8',t:'Interacción accesible',c:'UX',d:'Panel táctil de 7 pulgadas, guía por voz en español y anillo LED de estado visibles desde cualquier ángulo. Incluye modo manual supervisado para los casos que requieren criterio humano.',p:[5,6]}
+];
+
+const PIPE=[
+['01','Ingreso del comprobante','El usuario deposita la factura en la bandeja.'],
+['02','Captura óptica OCR','Cámaras + láser leen los 38 campos del documento.'],
+['03','Decodificación QR','Se extrae el código de generación del comprobante.'],
+['04','Verificación FESV','El sello digital se valida criptográficamente.'],
+['05','Consulta DGII','Estado del NIT/NRC del emisor en línea.'],
+['06','Motor de anomalías','El modelo ML asigna un puntaje de riesgo explicable.'],
+['07','Sello «VERIFICADO»','Se imprime el sello térmico con QR de trazabilidad.'],
+['08','Bitácora de auditoría','Registro inalterable con hash encadenado SHA-256.']
+];
+
+const LAYERS=[
+['CAPA 01','Percepción','Sensores que observan el documento y el entorno físico.',['Visión estéreo 12 MP','Láser de línea estructurada','Cámara macro QR / IR','LiDAR 360° · SLAM','Ultrasonido ×6 · 40 kHz','Encoder de servos']],
+['CAPA 02','Cómputo e inteligencia','Toda la inferencia ocurre en el robot, sin nube.',['SoC ARM + NPU 32 TOPS','OCR Transformer (TrOCR)','Clasificador de anomalías (ML)','Post-corrección geométrica','Reglas fiscales versionadas','Firmware firmado']],
+['CAPA 03','Datos e integración','Interoperabilidad con el ecosistema fiscal salvadoreño.',['API DGII · estado NIT/NRC','Validación de sello FESV','PostgreSQL cifrado AES-256','Bitácora hash-chain SHA-256','Retención configurable','Exportación de auditoría']],
+['CAPA 04','Comunicación y seguridad','Canal cifrado de extremo a extremo y ciclo de vida seguro.',['5G · Wi-Fi 6 · BT 5.3','TLS 1.3 en tránsito','Actualizaciones OTA firmadas','Aislamiento OT/IT','RBAC por roles','Supervisión remota']]
+];
+
+/* ============ GENERACIÓN DE CONTENIDO DOM ============ */
+const $=s=>document.querySelector(s);
+ $('#pipeTrack').innerHTML=PIPE.map(p=>`<div class="ps"><b>${p[0]}</b><strong>${p[1]}</strong><span>${p[2]}</span></div>`).join('');
+
+ $('#flist').innerHTML=FUNCS.map(f=>`
+<div class="fitem" data-f="${f.id}">
+  <button class="fhead" aria-expanded="false">
+    <span class="fn">${f.id}</span><h3>${f.t}</h3><span class="fc">${f.c}</span><span class="fplus"></span>
+  </button>
+  <div class="fbody"><div class="fbody-in">
+    <div class="fdesc">${f.d}
+      <ul class="fpieces"><li>PIEZAS INVOLUCRADAS —</li>${f.p.map(n=>{const d=DEFS.find(x=>x.n===n);return `<li><button class="pchip" data-part="${d.id}">${pad(d.n)} · ${d.name.split(' ').slice(0,3).join(' ')}</button></li>`}).join('')}</ul>
+    </div>
+  </div></div>
+</div>`).join('');
+document.querySelectorAll('.fhead').forEach(h=>h.addEventListener('click',()=>{
+  const it=h.parentElement,open=it.classList.contains('open');
+  document.querySelectorAll('.fitem.open').forEach(o=>{o.classList.remove('open');o.querySelector('.fhead').setAttribute('aria-expanded','false')});
+  if(!open){it.classList.add('open');h.setAttribute('aria-expanded','true')}
+}));
+
+ $('#layers').innerHTML=LAYERS.map(l=>`
+<div class="layer"><div class="lc"><b>${l[0]}</b><h3>${l[1]}</h3><p>${l[2]}</p></div>
+<div class="ltags">${l[3].map(t=>`<span class="ltag">${t}</span>`).join('')}</div></div>`).join('');
+
+ $('#legend').innerHTML=Object.entries(CATS).map(([k,v])=>`<span><i style="background:${v}"></i>${k.toUpperCase()}</span>`).join('');
+
+ $('#tbody').innerHTML=DEFS.map(d=>`
+<tr data-part="${d.id}">
+  <td class="n">${pad(d.n)}</td>
+  <td><strong>${d.name}</strong></td>
+  <td class="cat"><i style="background:${CATS[d.cat]}"></i>${d.cat}</td>
+  <td>${d.s}</td>
+  <td>${d.comp}<span class="spec">${d.mat}</span></td>
+</tr>`).join('');
+
+/* ================= ESCENA 3D ================= */
+const loader=$('#loader');
+try{
+
+const stage=$('#c3d');
+const scene=new THREE.Scene();
+scene.fog=new THREE.FogExp2(0x0d0f11,0.05);
+const camera=new THREE.PerspectiveCamera(36,1,0.1,60);
+camera.position.set(4.8,2.7,5.6);
+const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.outputColorSpace=THREE.SRGBColorSpace;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure=1.05;
+renderer.shadowMap.enabled=true;
+renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+stage.appendChild(renderer.domElement);
+
+const controls=new OrbitControls(camera,renderer.domElement);
+controls.target.set(0,0.8,0);
+controls.enableDamping=true;controls.dampingFactor=0.07;
+controls.enablePan=false;controls.minDistance=1.4;controls.maxDistance=8;
+controls.minPolarAngle=0.06;controls.maxPolarAngle=1.53;
+controls.autoRotate=true;controls.autoRotateSpeed=0.7;
+
+/* --- luces --- */
+scene.add(new THREE.HemisphereLight(0x9aa5b1,0x14161a,0.85));
+const key=new THREE.DirectionalLight(0xfff1e0,1.9);
+key.position.set(2.8,4.8,2.4);key.castShadow=true;
+key.shadow.mapSize.set(2048,2048);key.shadow.bias=-0.0004;key.shadow.normalBias=0.02;
+Object.assign(key.shadow.camera,{left:-2.4,right:2.4,top:2.8,bottom:-2.4,near:0.5,far:12});
+scene.add(key);
+const rim=new THREE.DirectionalLight(0xff8a5a,0.5);rim.position.set(-3.4,2.2,-2.8);scene.add(rim);
+const fill=new THREE.PointLight(0x8a97ad,0.35,12);fill.position.set(-1.6,1.6,3.2);scene.add(fill);
+
+/* --- texturas por canvas --- */
+function tex(w,h,fn){const c=document.createElement('canvas');c.width=w;c.height=h;fn(c.getContext('2d'),w,h);
+  const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;return t}
+
+const platTex=tex(1024,1024,(x)=>{
+  x.fillStyle='#141619';x.fillRect(0,0,1024,1024);x.translate(512,512);
+  [476,392,300,180].forEach((r,i)=>{x.strokeStyle=i===0?'#26292F':'#1C1F23';x.lineWidth=i===0?2:1;x.beginPath();x.arc(0,0,r,0,7);x.stroke()});
+  for(let a=0;a<360;a+=5){const M=a%45===0,maj=a%15===0,rad=a*Math.PI/180;
+    x.save();x.rotate(rad);
+    x.strokeStyle=M?'#FF5A1F':(maj?'#3A3E45':'#282B31');x.lineWidth=M?3:maj?2:1;
+    x.beginPath();x.moveTo(476-(M?34:maj?22:10),0);x.lineTo(472,0);x.stroke();x.restore();
+    if(M){x.save();x.rotate(rad);x.translate(426,0);x.rotate(-rad);
+      x.fillStyle='#FF5A1F';x.font='600 26px "IBM Plex Mono",monospace';x.textAlign='center';x.textBaseline='middle';
+      x.fillText(a+'°',0,0);x.restore()}
+  }
+  x.strokeStyle='#3A3E45';x.beginPath();x.moveTo(-24,0);x.lineTo(24,0);x.moveTo(0,-24);x.lineTo(0,24);x.stroke();
+  x.fillStyle='#FF5A1F';x.beginPath();x.arc(0,0,4,0,7);x.fill();
+});
+
+const screenTex=tex(512,352,(x)=>{
+  x.fillStyle='#0E1114';x.fillRect(0,0,512,352);
+  x.fillStyle='#15191D';x.fillRect(0,0,512,54);
+  x.fillStyle='#FF5A1F';x.fillRect(0,0,6,54);
+  x.fillStyle='#EDE8DC';x.font='700 22px "Chakra Petch",sans-serif';x.fillText('TOROGOZ VF-1',24,35);
+  x.fillStyle='#4CC97B';x.beginPath();x.arc(452,28,6,0,7);x.fill();
+  x.fillStyle='#9AA39A';x.font='500 12px monospace';x.fillText('EN LÍNEA',378,33);
+  x.fillStyle='#EDE8DC';x.font='700 48px "Chakra Petch",sans-serif';x.fillText('LISTO',24,128);
+  x.fillStyle='#57C97B';x.font='600 13px monospace';x.fillText('● SISTEMA OPERATIVO',200,122);
+  x.fillStyle='#8F897C';x.font='500 13px monospace';
+  x.fillText('CICLO MEDIO < 10 s',24,170);x.fillText('HOY · 132 DOCS · 128 OK · 4 ALERTAS',24,196);
+  for(let i=0;i<13;i++){const h=10+((i*37)%46);x.fillStyle=i===9?'#E8B44A':'#2E7D4F';x.fillRect(24+i*36,330-h,22,h)}
+  x.fillStyle='#605C54';x.font='500 11px monospace';x.fillText('TOCA UNA PIEZA PARA VER SU FICHA',24,344);
+});
+
+const invoiceTex=tex(512,640,(x)=>{
+  x.fillStyle='#F5F2E9';x.fillRect(0,0,512,640);
+  x.fillStyle='#1E2126';x.fillRect(0,0,512,86);
+  x.fillStyle='#F5F2E9';x.font='700 30px "Chakra Petch",sans-serif';x.fillText('FACTURA ELECTRÓNICA',24,42);
+  x.fillStyle='#FF7A45';x.font='600 13px monospace';x.fillText('FESV · EL SALVADOR',24,68);
+  x.fillStyle='#0E1013';x.font='700 15px monospace';x.fillText('CÓDIGO DE GENERACIÓN',24,116);
+  x.fillStyle='#3E4147';x.font='500 13px monospace';x.fillText('GT·9F3A-44D1-BC72-08E5-1A7F-60C3',24,138);
+  x.fillStyle='#fff';x.fillRect(386,108,104,104);x.fillStyle='#111';
+  for(let i=0;i<20;i++)for(let j=0;j<20;j++){if((i*j*7+i*3+j*5)%5<2)x.fillRect(391+i*4.7,113+j*4.7,3.8,3.8)}
+  [[391,113],[391+4.7*15,113],[391,113+4.7*15]].forEach(([qx,qy])=>{
+    x.fillStyle='#111';x.fillRect(qx,qy,18,18);x.fillStyle='#fff';x.fillRect(qx+3.5,qy+3.5,11,11);
+    x.fillStyle='#111';x.fillRect(qx+6.5,qy+6.5,5,5)});
+  const rows=[['EMISOR','DISTRIBUIDORA CUSCATLÁN, S.A.'],['NIT','0614-••••••-•••-1'],['FECHA','2025-11-14 · 10:42'],['CLIENTE','CONSUMIDOR FINAL']];
+  let yy=252;rows.forEach(([k,v])=>{x.fillStyle='#8A8478';x.font='600 12px monospace';x.fillText(k,24,yy);
+    x.fillStyle='#1E2126';x.font='500 14px monospace';x.fillText(v,140,yy);yy+=32});
+  x.strokeStyle='#5A564D';x.lineWidth=1.5;x.beginPath();x.moveTo(24,376);x.lineTo(488,376);x.stroke();
+  x.strokeStyle='#C9C3B5';x.lineWidth=1;
+  for(let i=1;i<5;i++){x.beginPath();x.moveTo(24,376+i*36);x.lineTo(488,376+i*36);x.stroke()}
+  x.fillStyle='#1E2126';x.font='700 16px monospace';x.fillText('TOTAL   $ 118.75',320,590);
+  x.fillStyle='#A39D8F';x.font='500 11px monospace';x.fillText('DOCUMENTO DE DEMOSTRACIÓN — MODELO 3D',24,618);
+});
+
+const receiptTex=tex(320,264,(x)=>{
+  x.fillStyle='#F5F2E9';x.fillRect(0,0,320,264);
+  x.strokeStyle='#E0541C';x.lineWidth=3;x.setLineDash([7,5]);x.strokeRect(10,10,300,244);x.setLineDash([]);
+  x.fillStyle='#D14A18';x.font='700 32px "Chakra Petch",sans-serif';x.fillText('✓ VERIFICADO',28,58);
+  x.fillStyle='#1E2126';x.font='600 14px monospace';x.fillText('TOROGOZ VF-1',28,94);
+  x.fillStyle='#5A564D';x.font='500 12px monospace';x.fillText('2025-11-14 · 10:42:07',28,120);
+  x.fillText('ID BITÁCORA 0x7C2F…A91',28,142);
+  x.fillStyle='#111';
+  for(let i=0;i<10;i++)for(let j=0;j<9;j++){if((i*j*3+i+j)%4<2)x.fillRect(30+i*9,164+j*9,7,7)}
+  x.fillStyle='#8A8478';x.font='500 9px monospace';x.fillText('COMPROBANTE DE VALIDACIÓN — DEMO',150,250);
+});
+
+/* --- plataforma giratoria --- */
+const platBody=new THREE.Mesh(new THREE.CylinderGeometry(1.16,1.16,0.06,96),
+  new THREE.MeshStandardMaterial({color:0x101216,roughness:0.85,metalness:0.15}));
+platBody.position.y=-0.031;platBody.receiveShadow=true;scene.add(platBody);
+const platTop=new THREE.Mesh(new THREE.CircleGeometry(1.16,96),
+  new THREE.MeshStandardMaterial({map:platTex,roughness:0.92,metalness:0.05}));
+platTop.rotation.x=-Math.PI/2;platTop.position.y=0.0005;platTop.receiveShadow=true;scene.add(platTop);
+const platRing=new THREE.Mesh(new THREE.TorusGeometry(1.16,0.0045,10,120),
+  new THREE.MeshStandardMaterial({color:0xFF5A1F,roughness:0.5,metalness:0.2}));
+platRing.rotation.x=Math.PI/2;platRing.position.y=0.002;scene.add(platRing);
+
+/* --- utilidades de construcción --- */
+const robot=new THREE.Group();scene.add(robot);
+const C={cream:0xE7E2D5,graphite:0x2B2F34,dark:0x191C20,orange:0xFF5A1F,orangeD:0xC7451B,
+  steel:0x9AA3AD,visor:0x0B0C0E,amber:0xE8B44A,teal:0x4FA8A5};
+function M(c,o={}){const m=new THREE.MeshStandardMaterial({color:c,roughness:o.r??0.55,metalness:o.mt??0.2});
+  if(o.e){m.emissive=new THREE.Color(o.e);m.emissiveIntensity=o.ei??1}
+  m.userData.be=m.emissive.getHex();m.userData.bei=m.emissiveIntensity;return m}
+function bxg(w,h,d){return new THREE.BoxGeometry(w,h,d)}
+function cyl(r1,r2,h,s=28){return new THREE.CylinderGeometry(r1,r2,h,s)}
+function zcyl(r,h,s=26){const g=cyl(r,r,h,s);g.rotateX(Math.PI/2);return g}
+function xcyl(r,h,s=26){const g=cyl(r,r,h,s);g.rotateZ(Math.PI/2);return g}
+function sph(r,s=22){return new THREE.SphereGeometry(r,s,s)}
+function tor(r,t,s=14,q=48){return new THREE.TorusGeometry(r,t,s,q)}
+function rShape(w,h,r){const s=new THREE.Shape(),x=-w/2,y=-h/2;
+  s.moveTo(x+r,y);s.lineTo(x+w-r,y);s.quadraticCurveTo(x+w,y,x+w,y+r);
+  s.lineTo(x+w,y+h-r);s.quadraticCurveTo(x+w,y+h,x+w-r,y+h);
+  s.lineTo(x+r,y+h);s.quadraticCurveTo(x,y+h,x,y+h-r);
+  s.lineTo(x,y+r);s.quadraticCurveTo(x,y,x+r,y);return s}
+function rBox(w,h,d,r){const g=new THREE.ExtrudeGeometry(rShape(w,h,r),
+  {depth:Math.max(d-0.024,0.01),bevelEnabled:true,bevelThickness:0.012,bevelSize:0.012,bevelSegments:3,curveSegments:14});
+  g.translate(0,0,-(d-0.024)/2);return g}
+function bx(g,geo,mat,x=0,y=0,z=0,rx=0,ry=0,rz=0){const m=new THREE.Mesh(geo,mat);
+  m.position.set(x,y,z);m.rotation.set(rx,ry||0,rz||0);g.add(m);return m}
+function glow(m){m.userData.free=true;return m}
+
+/* --- registro de piezas --- */
+const partList=[],partsById={};
+const U=(o,dx,dy,dz,d)=>({o,dir:new THREE.Vector3(dx,dy,dz),d});
+function reg(id,units,anchorUnit=0,ax=0,ay=0,az=0){
+  units.forEach(u=>{u.home=u.o.position.clone();
+    u.o.traverse(m=>{if(m.isMesh){m.userData.part=id;m.castShadow=true;m.receiveShadow=true}});
+    robot.add(u.o)});
+  const a=new THREE.Object3D();a.position.set(ax,ay,az);units[anchorUnit].o.add(a);
+  const p={def:DEF[id],id,units,anchor:a};
+  partList.push(p);partsById[id]=p;return p
+}
+const D2R=Math.PI/180;
+const eyeMats=[];let ledMat,laserMat,puckG,armRG,armLG,visionG,laserG,doc,docG,receipt,scanLine,scanLight;
+
+/* 01 · Cabeza / visión */
+visionG=new THREE.Group();visionG.position.set(0,0.965,0);
+bx(visionG,rBox(0.26,0.19,0.19,0.07),M(C.cream,{r:0.45}));
+bx(visionG,rBox(0.225,0.115,0.024,0.045),M(C.visor,{r:0.14,mt:0.55}),0,0.02,0.096);
+bx(visionG,zcyl(0.028,0.02),M(C.graphite,{r:0.35,mt:0.5}),-0.06,0.03,0.108);
+bx(visionG,zcyl(0.028,0.02),M(C.graphite,{r:0.35,mt:0.5}),0.06,0.03,0.108);
+const eL=bx(visionG,zcyl(0.02,0.006),M(0xF5E9D0,{e:0xFFD9A8,ei:1.1,r:0.3}),-0.06,0.03,0.119);
+const eR=bx(visionG,zcyl(0.02,0.006),M(0xF5E9D0,{e:0xFFD9A8,ei:1.1,r:0.3}),0.06,0.03,0.119);
+glow(eL);glow(eR);eyeMats.push(eL.material,eR.material);
+const ir=bx(visionG,zcyl(0.007,0.008),M(0x552220,{e:0xE2543E,ei:0.7}),0,-0.012,0.112);glow(ir);
+bx(visionG,xcyl(0.03,0.016),M(C.graphite,{r:0.35,mt:0.5}),-0.143,0,0);
+bx(visionG,xcyl(0.03,0.016),M(C.graphite,{r:0.35,mt:0.5}),0.143,0,0);
+bx(visionG,bxg(0.05,0.005,0.006),M(C.dark),0,-0.078,0.104);
+bx(visionG,bxg(0.05,0.005,0.006),M(C.dark),0,-0.088,0.104);
+reg('vision',[U(visionG,0,1,0,0.45)],0,0.17,0.03,0.02);
+
+/* 02 · Emisor láser */
+laserG=new THREE.Group();laserG.position.set(0,0.918,0.09);
+const lbar=bx(laserG,bxg(0.15,0.009,0.012),M(C.orangeD,{e:0xFF5A1F,ei:0.35,r:0.4}),0,0,0.012);
+glow(lbar);laserMat=lbar.material;
+reg('laser',[U(laserG,0,0.8,0.5,0.5)],0,0.1,0.005,0.02);
+
+/* 03 · Antena */
+const antG=new THREE.Group();antG.position.set(0.10,1.062,-0.03);
+bx(antG,cyl(0.02,0.02,0.018),M(C.graphite));
+bx(antG,cyl(0.009,0.009,0.008),M(C.steel,{mt:0.6,r:0.35}),0,0.02,0);
+bx(antG,cyl(0.005,0.005,0.19),M(C.steel,{mt:0.6,r:0.35}),0,0.107,0);
+const tip=bx(antG,sph(0.011),M(0xFFB48C,{e:0xFF5A1F,ei:1.4}),0,0.207,0);glow(tip);
+reg('antena',[U(antG,0,1,0,0.8)],0,0.01,0.12,0);
+
+/* 04 · Cuello servo */
+const neckG=new THREE.Group();
+bx(neckG,cyl(0.045,0.045,0.115),M(C.graphite,{r:0.35,mt:0.4}),0,0.815,0);
+bx(neckG,cyl(0.056,0.056,0.012),M(C.steel,{mt:0.6,r:0.3}),0,0.762,0);
+bx(neckG,cyl(0.056,0.056,0.012),M(C.steel,{mt:0.6,r:0.3}),0,0.868,0);
+reg('neck',[U(neckG,0,1,0,0.28)],0,0.075,0.815,0);
+
+/* 05 · Panel táctil */
+const panG=new THREE.Group();
+bx(panG,bxg(0.235,0.165,0.012),M(C.graphite,{r:0.4}),0,0.60,0.112);
+const scr=bx(panG,bxg(0.21,0.145,0.012),new THREE.MeshBasicMaterial({map:screenTex}),0,0.60,0.118);glow(scr);
+reg('panel',[U(panG,0,0,1,0.5)],0,0.16,0.60,0.132);
+
+/* 06 · Anillo LED */
+const ringG=new THREE.Group();
+const ring=bx(ringG,tor(0.128,0.006),M(0xB08139,{e:0xE8B44A,ei:0.8,r:0.5}),0,0.60,0.124);
+glow(ring);ledMat=ring.material;
+reg('ledring',[U(ringG,0,0,1,0.75)],0,-0.16,0.60,0.132);
+
+/* 07 · Lector QR */
+const qrG=new THREE.Group();
+bx(qrG,zcyl(0.032,0.016),M(C.graphite,{r:0.35,mt:0.4}),0,0.705,0.117);
+const qrr=bx(qrG,tor(0.021,0.004),M(0x8a3616,{e:0xFF5A1F,ei:0.9,r:0.4}),0,0.705,0.126);glow(qrr);
+bx(qrG,zcyl(0.018,0.006),M(C.visor,{r:0.12,mt:0.6}),0,0.705,0.125);
+reg('qr',[U(qrG,0,0.2,1,0.6)],0,0.06,0.705,0.14);
+
+/* 08 · Bandeja */
+const trayG=new THREE.Group();
+bx(trayG,bxg(0.12,0.08,0.06),M(C.graphite,{r:0.4}),0,0.445,0.135);
+bx(trayG,bxg(0.26,0.012,0.22),M(C.cream,{r:0.5}),0,0.455,0.235,0.30);
+bx(trayG,bxg(0.014,0.03,0.22),M(C.orangeD,{r:0.5}),-0.128,0.468,0.235,0.30);
+bx(trayG,bxg(0.014,0.03,0.22),M(C.orangeD,{r:0.5}),0.128,0.468,0.235,0.30);
+bx(trayG,bxg(0.27,0.014,0.014),M(C.graphite,{r:0.5}),0,0.42,0.33,0.30);
+const tsn=bx(trayG,bxg(0.012,0.006,0.012),M(0x1E3A3C,{e:0x4FA8A5,ei:0.8}),0.07,0.465,0.18);glow(tsn);
+reg('tray',[U(trayG,0,-0.1,1,0.65)],0,0.15,0.49,0.30);
+
+/* 09 · Brazo OCR (derecho) */
+armRG=new THREE.Group();armRG.position.set(0.175,0.66,0.02);armRG.rotation.z=0.30;
+bx(armRG,sph(0.052),M(C.graphite,{r:0.35,mt:0.5}));
+bx(armRG,xcyl(0.055,0.02),M(C.graphite,{r:0.35,mt:0.5}),0,0,0);
+bx(armRG,cyl(0.03,0.03,0.17),M(C.cream,{r:0.45}),0,-0.09,0);
+bx(armRG,sph(0.037),M(C.graphite,{r:0.35,mt:0.5}),0,-0.175,0);
+const foR=new THREE.Group();foR.position.set(0,-0.175,0);foR.rotation.set(-0.35,0,-0.55);armRG.add(foR);
+bx(foR,cyl(0.024,0.024,0.16),M(C.cream,{r:0.45}),0,-0.08,0);
+bx(foR,bxg(0.06,0.085,0.058),M(C.graphite,{r:0.4}),0,-0.185,0);
+const ocrRing=bx(foR,tor(0.02,0.005),M(0x8a3616,{e:0xFF5A1F,ei:1,r:0.4}),0,-0.185,0.031);glow(ocrRing);
+bx(foR,bxg(0.042,0.028,0.004),M(C.visor,{r:0.12,mt:0.6}),0,-0.155,0.03);
+reg('armocr',[U(armRG,1,0.1,0.15,0.5)],0,0.03,-0.16,0.06);
+
+/* 10 · Pinza (izquierda) */
+armLG=new THREE.Group();armLG.position.set(-0.175,0.66,0.02);armLG.rotation.z=-0.30;
+bx(armLG,sph(0.052),M(C.graphite,{r:0.35,mt:0.5}));
+bx(armLG,xcyl(0.055,0.02),M(C.graphite,{r:0.35,mt:0.5}),0,0,0);
+bx(armLG,cyl(0.03,0.03,0.17),M(C.cream,{r:0.45}),0,-0.09,0);
+bx(armLG,sph(0.037),M(C.graphite,{r:0.35,mt:0.5}),0,-0.175,0);
+const foL=new THREE.Group();foL.position.set(0,-0.175,0);foL.rotation.set(-0.30,0,0.55);armLG.add(foL);
+bx(foL,cyl(0.024,0.024,0.16),M(C.cream,{r:0.45}),0,-0.08,0);
+bx(foL,bxg(0.05,0.045,0.05),M(C.graphite,{r:0.4}),0,-0.18,0);
+bx(foL,bxg(0.012,0.075,0.022),M(C.steel,{mt:0.5,r:0.4}),-0.027,-0.235,0,0,0,0.10);
+bx(foL,bxg(0.012,0.075,0.022),M(C.steel,{mt:0.5,r:0.4}),0.027,-0.235,0,0,0,-0.10);
+bx(foL,bxg(0.014,0.02,0.024),M(C.orangeD,{r:0.6}),-0.024,-0.272,0);
+bx(foL,bxg(0.014,0.02,0.024),M(C.orangeD,{r:0.6}),0.024,-0.272,0);
+reg('grip',[U(armLG,-1,0.1,0.15,0.5)],0,-0.03,-0.16,0.06);
+
+/* 11 · Ranura de validación */
+const prG=new THREE.Group();
+bx(prG,bxg(0.19,0.055,0.014),M(C.graphite,{r:0.4}),0,0.36,0.112);
+bx(prG,bxg(0.15,0.016,0.02),M(C.visor,{r:0.15,mt:0.5}),0,0.362,0.121);
+bx(prG,bxg(0.19,0.01,0.014),M(C.steel,{mt:0.5,r:0.35}),0,0.332,0.118);
+const prl=bx(prG,bxg(0.012,0.012,0.006),M(0x1E3A2C,{e:0x4CC97B,ei:0.9}),0.072,0.385,0.122);glow(prl);
+reg('print',[U(prG,0,-0.15,1,0.6)],0,-0.16,0.36,0.128);
+
+/* 12 · LiDAR */
+const liG=new THREE.Group();liG.position.set(-0.085,1.062,-0.01);
+bx(liG,cyl(0.05,0.05,0.02),M(C.graphite,{r:0.35,mt:0.4}),0,0.01,0);
+puckG=new THREE.Group();puckG.position.y=0.032;liG.add(puckG);
+bx(puckG,cyl(0.04,0.04,0.042),M(C.dark,{r:0.4,mt:0.3}));
+const slit=bx(puckG,tor(0.0405,0.003),M(0x1E3A3C,{e:0x4FA8A5,ei:1.1,r:0.4}),0,0.004,0,Math.PI/2);glow(slit);
+bx(puckG,cyl(0.03,0.03,0.008),M(C.steel,{mt:0.6,r:0.3}),0,0.025,0);
+reg('lidar',[U(liG,0,1,0,0.95)],0,0,0.105,0);
+
+/* 13 · Ultrasonido ×6 */
+const uGeo=zcyl(0.013,0.02,18);
+const uUnits=[90,150,210,270,330,30].map(a=>{
+  const g=new THREE.Group();
+  g.position.set(Math.cos(a*D2R)*0.315,0.125,Math.sin(a*D2R)*0.315);
+  g.rotation.y=(Math.PI/2-a*D2R);
+  bx(g,uGeo,M(C.dark,{r:0.4,mt:0.3}));
+  const r=bx(g,tor(0.008,0.002),M(0x333a3e,{e:0x8A97A8,ei:0.5,r:0.4}),0,0,0.011);glow(r);
+  return U(g,Math.cos(a*D2R),0,Math.sin(a*D2R),0.5);
+});
+reg('ultra',uUnits,0,0,0,0.03);
+
+/* 14 · Chasis + torso + parachoques */
+const chG=new THREE.Group();
+bx(chG,cyl(0.30,0.235,0.06,48),M(C.dark,{r:0.6,mt:0.2}),0,0.03,0);
+bx(chG,cyl(0.308,0.308,0.05,48),M(C.orangeD,{r:0.75,mt:0.05}),0,0.125,0);
+bx(chG,cyl(0.309,0.309,0.009,48),M(0x141618,{r:0.8}),0,0.125,0);
+bx(chG,cyl(0.30,0.30,0.06,48),M(0x33383E,{r:0.5,mt:0.3}),0,0.18,0);
+bx(chG,cyl(0.268,0.268,0.016,48),M(C.cream,{r:0.5}),0,0.218,0);
+bx(chG,rBox(0.30,0.50,0.20,0.10),M(C.cream,{r:0.45}),0,0.47,0);
+reg('chassis',[U(chG,0,0,0,0)],0,-0.33,0.125,0);
+
+/* 15 · Ruedas ×3 */
+const wUnits=[90,210,330].map(a=>{
+  const g=new THREE.Group();
+  g.position.set(Math.cos(a*D2R)*0.255,0.078,Math.sin(a*D2R)*0.255);
+  g.rotation.y=-a*D2R;
+  bx(g,xcyl(0.075,0.05,26),M(0x1A1C1F,{r:0.9,mt:0.05}));
+  bx(g,xcyl(0.05,0.056,20),M(C.graphite,{r:0.4,mt:0.5}));
+  const hub=bx(g,xcyl(0.014,0.06,14),M(0x8a3616,{e:0xFF5A1F,ei:0.35,r:0.5}));glow(hub);
+  return U(g,Math.cos(a*D2R),-0.04,Math.sin(a*D2R),0.45);
+});
+reg('wheels',wUnits,0,0,0.02,0.05);
+
+/* 16 · Módulo Edge AI */
+const edG=new THREE.Group();
+bx(edG,bxg(0.22,0.11,0.03),M(C.graphite,{r:0.5,mt:0.3}),0,0.56,-0.128);
+for(let i=0;i<5;i++)bx(edG,bxg(0.185,0.008,0.005),M(C.dark,{r:0.6}),0,0.525+i*0.0175,-0.146);
+bx(edG,bxg(0.03,0.02,0.004),M(C.orangeD,{r:0.5}),-0.09,0.605,-0.146);
+const edl=bx(edG,bxg(0.01,0.01,0.004),M(0x1E3A3C,{e:0x4FA8A5,ei:1,r:0.4}),0.095,0.605,-0.146);glow(edl);
+reg('edge',[U(edG,0,0.15,-1,0.55)],0,0.05,0.585,-0.175);
+
+/* 17 · Batería */
+const baG=new THREE.Group();
+bx(baG,bxg(0.24,0.13,0.05),M(C.graphite,{r:0.5,mt:0.25}),0,0.30,-0.14);
+bx(baG,bxg(0.06,0.012,0.016),M(C.steel,{mt:0.6,r:0.3}),0.08,0.372,-0.14);
+for(let i=0;i<3;i++)bx(baG,bxg(0.17,0.007,0.004),M(C.dark,{r:0.6}),0,0.27+i*0.023,-0.167);
+bx(baG,bxg(0.03,0.025,0.012),M(C.orangeD,{r:0.5}),-0.088,0.352,-0.15);
+const bal=bx(baG,bxg(0.012,0.012,0.005),M(0x1E3A2C,{e:0x4CC97B,ei:1,r:0.4}),0.104,0.26,-0.167);glow(bal);
+reg('batt',[U(baG,0,-0.1,-1,0.5)],0,0,0.30,-0.18);
+
+/* 18 · Puerto de carga */
+const poG=new THREE.Group();
+bx(poG,bxg(0.055,0.055,0.02),M(C.graphite,{r:0.5,mt:0.3}),0,0.115,-0.292);
+const por=bx(poG,tor(0.026,0.005),M(0x8a3616,{e:0xFF5A1F,ei:0.7,r:0.4}),0,0.115,-0.303,Math.PI/2);glow(por);
+bx(poG,zcyl(0.018,0.006),M(C.dark,{r:0.6}),0,0.115,-0.302);
+reg('charge',[U(poG,0,0,-1,0.45)],0,0,0.115,-0.345);
+
+/* 19 · Paro de emergencia */
+const esG=new THREE.Group();
+bx(esG,zcyl(0.032,0.014),M(C.graphite,{r:0.5,mt:0.3}),0,0.68,-0.122);
+bx(esG,zcyl(0.027,0.016),M(C.amber,{r:0.5}),0,0.68,-0.131);
+const esb=bx(esG,zcyl(0.022,0.024),M(0xB93226,{r:0.45}),0,0.68,-0.14);glow(esb);
+reg('estop',[U(esG,0,0.35,-1,0.5)],0,0.055,0.71,-0.15);
+
+/* --- objetos de demostración (no son piezas) --- */
+docG=new THREE.Group();docG.position.set(0,0.462,0.225);docG.rotation.x=0.30;robot.add(docG);
+doc=bx(docG,bxg(0.19,0.0025,0.21),new THREE.MeshStandardMaterial({map:invoiceTex,roughness:0.85}));
+doc.visible=false;
+receipt=new THREE.Mesh(bxg(0.11,0.002,0.095),new THREE.MeshStandardMaterial({map:receiptTex,roughness:0.85}));
+receipt.position.set(0,0.372,0.15);receipt.visible=false;receipt.castShadow=true;robot.add(receipt);
+scanLine=new THREE.Mesh(new THREE.PlaneGeometry(0.17,0.035),
+  new THREE.MeshBasicMaterial({color:0xFF7A3D,transparent:true,opacity:0.9,side:THREE.DoubleSide,blending:THREE.AdditiveBlending,depthWrite:false}));
+scanLine.rotation.x=0.30-Math.PI/2;scanLine.visible=false;robot.add(scanLine);
+scanLight=new THREE.PointLight(0xFF5A1F,0.9,0.9);scanLight.visible=false;robot.add(scanLight);
+
+/* ================= INTERACCIÓN ================= */
+const labelsEl=$('#labels');
+const chips=partList.map(p=>{
+  const b=document.createElement('button');b.className='chip';
+  b.innerHTML=`<span class="n">${pad(p.def.n)}</span><span class="t">${p.def.name}</span>`;
+  b.addEventListener('click',e=>{e.stopPropagation();selectPart(p.id,true)});
+  b.addEventListener('mouseenter',()=>setHoverP(p));
+  b.addEventListener('mouseleave',()=>setHoverP(null));
+  labelsEl.appendChild(b);return{p,el:b}
+});
+
+let sel=null,hov=null;
+function applyGlow(part,k){part.units.forEach(u=>u.o.traverse(m=>{
+  if(m.isMesh&&!m.userData.free){m.material.emissive.setHex(0xff5a1f);m.material.emissiveIntensity=k}}))}
+function restoreGlow(part){part.units.forEach(u=>u.o.traverse(m=>{
+  if(m.isMesh&&!m.userData.free){const mt=m.material;mt.emissive.setHex(mt.userData.be);mt.emissiveIntensity=mt.userData.bei}}))}
+function setHoverP(p){if(hov===p)return;if(hov&&hov!==sel)restoreGlow(hov);hov=p;
+  if(p&&p!==sel)applyGlow(p,0.16);renderer.domElement.style.cursor=p?'pointer':''}
+function syncChips(){chips.forEach(c=>c.el.classList.toggle('on',sel&&c.p===sel))}
+
+const insEl=$('#inspector');
+function insFill(d){
+  $('#insNum').textContent=`PIEZA ${pad(d.n)} / 19`;
+  const c=$('#insCat');c.textContent=d.cat.toUpperCase();c.style.color=CATS[d.cat];c.style.borderColor=CATS[d.cat];
+  $('#insName').textContent=d.name;$('#insDesc').textContent=d.d;
+  $('#insComp').textContent=d.comp;$('#insMat').textContent=d.mat;$('#insFn').textContent=d.fn;
+}
+function selectPart(id,focus=false){
+  if(sel)restoreGlow(sel);
+  sel=id?partsById[id]:null;
+  syncChips();
+  if(!sel){insEl.classList.remove('open');return}
+  insFill(sel.def);insEl.classList.add('open');
+  if(focus){const a=new THREE.Vector3();sel.anchor.getWorldPosition(a);
+    const dirv=camera.position.clone().sub(controls.target).normalize();
+    const p=a.clone().addScaledVector(dirv,1.35);p.y=Math.max(p.y,a.y+0.3);
+    tweenCam(p,a,850)}
+}
+ $('#insClose').addEventListener('click',()=>selectPart(null));
+
+/* raycaster */
+const ray=new THREE.Raycaster(),ndc=new THREE.Vector2();
+let down=null;
+function pickAt(e){
+  const r=renderer.domElement.getBoundingClientRect();
+  ndc.set(((e.clientX-r.left)/r.width)*2-1,-((e.clientY-r.top)/r.height)*2+1);
+  ray.setFromCamera(ndc,camera);
+  const hits=ray.intersectObjects(robot.children,true);
+  for(const h of hits){const id=h.object.userData.part;if(id&&partsById[id])return partsById[id]}
+  return null
+}
+renderer.domElement.addEventListener('pointerdown',e=>{down=[e.clientX,e.clientY];camTween=null;stopAuto();$('#hint').classList.add('off')});
+renderer.domElement.addEventListener('pointermove',e=>{if(down)return;setHoverP(pickAt(e))});
+window.addEventListener('pointerup',e=>{
+  if(!down)return;
+  const moved=Math.hypot(e.clientX-down[0],e.clientY-down[1]);down=null;
+  if(moved<7){const p=pickAt(e);selectPart(p?p.id:null)}
+});
+
+/* ================= TWEENS / CÁMARA ================= */
+const tweens=new Set();
+const easeIO=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+const easeO=t=>1-Math.pow(1-t,3);
+function tw(o){o._s=performance.now()+(o.delay||0);o.dur=o.dur||600;tweens.add(o);return o}
+function stepT(now){for(const o of [...tweens]){const p=(now-o._s)/o.dur;if(p<0)continue;
+  const k=p>=1?1:(o.ease||easeIO)(p);o.u&&o.u(k);
+  if(p>=1){tweens.delete(o);o.done&&o.done()}}}
+
+let camTween=null;
+function tweenCam(p,t,dur=950,keepAuto=false){
+  if(!keepAuto)stopAuto();
+  camTween={t0:performance.now(),dur,fp:camera.position.clone(),tp:p.clone(),ft:controls.target.clone(),tt:t.clone()}
+}
+const btnRot=$('#btnRot');
+function stopAuto(){controls.autoRotate=false;btnRot.classList.remove('active');btnRot.classList.remove('on')}
+btnRot.addEventListener('click',()=>{controls.autoRotate=!controls.autoRotate;
+  btnRot.classList.toggle('on',controls.autoRotate);btnRot.classList.toggle('active',controls.autoRotate)});
+
+const VIEWS={
+  libre:{p:[2.55,1.62,3.05],t:[0,0.66,0]},
+  frontal:{p:[0,0.85,3.3],t:[0,0.62,0]},
+  lateral:{p:[-3.3,0.85,0],t:[0,0.62,0]},
+  posterior:{p:[0,0.95,-3.3],t:[0,0.62,0]},
+  superior:{p:[0.01,4.6,0.02],t:[0,0.4,0]}
+};
+document.querySelectorAll('#viewsBtns .btn').forEach(b=>b.addEventListener('click',()=>{
+  const v=VIEWS[b.dataset.v];tweenCam(new THREE.Vector3(...v.p),new THREE.Vector3(...v.t),950)}));
+
+/* etiquetas on/off */
+let labelsOn=true;
+ $('#btnLabels').addEventListener('click',function(){labelsOn=!labelsOn;
+  labelsEl.classList.toggle('off',!labelsOn);this.classList.toggle('on',labelsOn);this.classList.toggle('active',labelsOn)});
+
+/* ================= VISTA EXPLOSIONADA ================= */
+let exploded=false,exploding=true;
+const btnExp=$('#btnExp');
+const totalUnits=partList.reduce((a,p)=>a+p.units.length,0);
+function setExploded(v){
+  if(exploding||v===exploded)return;exploded=v;
+  btnExp.classList.toggle('on',v);btnExp.classList.toggle('active',v);
+  exploding=true;let i=0;
+  partList.forEach(p=>p.units.forEach(u=>{
+    const from=u.o.position.clone(),to=u.home.clone();
+    if(v)to.addScaledVector(u.dir,u.d);
+    tw({dur:720,delay:(i++)*16,ease:easeIO,u:k=>u.o.position.lerpVectors(from,to,k)})
+  }));
+  setTimeout(()=>exploding=false,760+totalUnits*16)
+}
+btnExp.addEventListener('click',()=>setExploded(!exploded));
+
+/* ================= SIMULACIÓN DE ESCANEO ================= */
+const cLog=$('#cLog'),cStatus=$('#cStatus'),cDot=$('#cDot'),scanBtn=$('#scanBtn');
+let scanning=false,scanTO=[];
+function log(txt,cls='',ts){
+  const el=document.createElement('div');el.className='c-line '+cls;
+  el.innerHTML=`<span class="tt">${ts!=null?'T+'+ts+'s':''}</span>${txt}`;
+  cLog.appendChild(el);while(cLog.children.length>7)cLog.firstChild.remove()
+}
+function setLed(hex){ledMat.emissive.setHex(hex)}
+function rotTw(o,ax,to,dur,delay){const from=o.rotation[ax];
+  tw({dur,delay,ease:easeIO,u:k=>o.rotation[ax]=from+(to-from)*k})}
+
+function runScan(){
+  if(scanning)return;scanning=true;scanBtn.disabled=true;
+  if(exploded)setExploded(false);
+  scanTO.forEach(clearTimeout);scanTO=[];cLog.innerHTML='';
+  setLed(0xE8B44A);cStatus.textContent='EJECUTANDO VERIFICACIÓN…';cDot.className='c-dot warn';
+  doc.visible=false;receipt.visible=false;
+  const S=(ms,f)=>scanTO.push(setTimeout(f,ms));
+  const L=(ms,txt,cls)=>S(ms,()=>log(txt,cls||'',(ms/1000).toFixed(1)));
+  tweenCam(new THREE.Vector3(1.7,0.95,2.95),new THREE.Vector3(0,0.6,0.14),900);
+  S(150,()=>log('— INICIANDO CICLO DE VERIFICACIÓN —','sys'));
+  S(550,()=>{doc.visible=true;const y0=0.462;
+    tw({dur:620,ease:easeO,u:k=>{docG.position.y=y0+0.32*(1-k)}})});
+  L(1300,'[BANDEJA] Comprobante detectado · FACTURA');
+  S(1600,()=>{rotTw(visionG,'x',0.26,550);rotTw(laserG,'x',0.26,550);rotTw(armRG,'x',-0.22,550);
+    tw({dur:500,u:k=>laserMat.emissiveIntensity=0.35+k*1.9});
+    scanLine.visible=true;scanLight.visible=true;
+    const p0=new THREE.Vector3(0,0.575,0.187),p1=new THREE.Vector3(0,0.43,0.335);
+    tw({dur:1900,delay:150,ease:t=>t,u:k=>{scanLine.position.lerpVectors(p0,p1,k);
+      scanLight.position.copy(scanLine.position);scanLight.position.y+=0.04}});
+    log('[OCR] 38/38 campos extraídos · conf. 99.2%','', '1.9')});
+  L(2300,'[QR] Código de generación GT·9F3A… decodificado','2.5');
+  L(2800,'[FESV] Sello digital verificado','ok','3.0');
+  L(3300,'[DGII] NIT del emisor · ACTIVO','ok','3.5');
+  L(3700,'[ML] Anomalías 0 · score 0.02 — sin riesgo','4.0');
+  S(4050,()=>{scanLine.visible=false;scanLight.visible=false;
+    rotTw(visionG,'x',0,550);rotTw(laserG,'x',0,550);rotTw(armRG,'x',0,550);
+    tw({dur:500,u:k=>laserMat.emissiveIntensity=2.25*(1-k)+0.35})});
+  S(4300,()=>{receipt.visible=true;
+    tw({dur:800,ease:easeO,u:k=>receipt.position.z=0.15+0.15*k});
+    log('[PRINT] Sello «VERIFICADO» impreso','ok','4.6')});
+  S(4950,()=>{setLed(0x4CC97B);cStatus.textContent='VEREDICTO: COMPROBANTE VÁLIDO';
+    cDot.className='c-dot ok';log('— VEREDICTO: COMPROBANTE VÁLIDO ✓ —','ok big','5.2')});
+  S(6400,()=>{log('[SYS] Bitácora actualizada · listo para el siguiente','');
+    cStatus.textContent='SISTEMA LISTO — ESPERANDO COMPROBANTE';
+    scanning=false;scanBtn.disabled=false})
+}
+scanBtn.addEventListener('click',runScan);
+
+/* ================= ENLACES DE CONTENIDO → 3D ================= */
+function gotoPart(id){
+  $('#modelo').scrollIntoView({behavior:'smooth'});
+  setTimeout(()=>selectPart(id,true),520)
+}
+document.querySelectorAll('#tbody tr').forEach(tr=>tr.addEventListener('click',()=>gotoPart(tr.dataset.part)));
+document.querySelectorAll('.pchip').forEach(ch=>ch.addEventListener('click',()=>gotoPart(ch.dataset.part)));
+
+/* ================= INTRO: ENSAMBLAJE ================= */
+partList.forEach(p=>p.units.forEach(u=>u.o.position.copy(u.home).addScaledVector(u.dir,u.d*1.35)));
+let ui=0;
+partList.forEach(p=>p.units.forEach(u=>{
+  const from=u.o.position.clone();
+  tw({dur:1000,delay:380+(ui++)*26,ease:easeO,u:k=>u.o.position.lerpVectors(from,u.home,k)})
+}));
+setTimeout(()=>exploding=false,420+totalUnits*26+1050);
+tweenCam(new THREE.Vector3(2.55,1.62,3.05),new THREE.Vector3(0,0.66,0),2300,true);
+setTimeout(()=>$('#hint').classList.remove('off'),0);
+
+/* ================= BUCLE ================= */
+let W=1,H=1;
+function resize(){
+  W=stage.clientWidth;H=stage.clientHeight;
+  camera.aspect=W/H;camera.updateProjectionMatrix();
+  renderer.setSize(W,H,false)
+}
+resize();window.addEventListener('resize',resize);
+
+const clock=new THREE.Clock(),pv=new THREE.Vector3();
+function updateChips(){
+  if(!labelsOn)return;
+  for(const c of chips){
+    c.p.anchor.getWorldPosition(pv);pv.project(camera);
+    if(pv.z>1){c.el.style.display='none';continue}
+    c.el.style.display='';
+    const x=(pv.x*0.5+0.5)*W,y=(-pv.y*0.5+0.5)*H;
+    c.el.style.transform=`translate(${x}px,${y}px) translate(-50%,-50%)`
+  }
+}
+function loop(){
+  requestAnimationFrame(loop);
+  const dt=Math.min(clock.getDelta(),0.05),t=clock.elapsedTime;
+  stepT(performance.now());
+  puckG.rotation.y+=dt*2.2;
+  if(!scanning){
+    ledMat.emissiveIntensity=0.65+0.3*Math.sin(t*2.2);
+    laserMat.emissiveIntensity=0.35+0.10*Math.sin(t*1.6)
+  }
+  eyeMats.forEach((m,i)=>m.emissiveIntensity=1.0+0.16*Math.sin(t*3.1+i));
+  if(sel)applyGlow(sel,0.26+0.16*Math.sin(t*5));
+  if(camTween){
+    const p=Math.min((performance.now()-camTween.t0)/camTween.dur,1),e=easeIO(p);
+    camera.position.lerpVectors(camTween.fp,camTween.tp,e);
+    controls.target.lerpVectors(camTween.ft,camTween.tt,e);
+    camera.lookAt(controls.target);
+    if(p>=1)camTween=null
+  }else controls.update();
+  updateChips();
+  renderer.render(scene,camera)
+}
+loop();
+requestAnimationFrame(()=>{loader.classList.add('hide');setTimeout(()=>loader.remove(),800)});
+
+}catch(err){
+  console.error(err);
+  loader.innerHTML=`<div class="l-in"><b>TOROGOZ <em>VF-1</em></b>
+  <div class="l-in" style="margin-top:14px"><span>NO SE PUDO CARGAR EL MOTOR 3D DESDE EL CDN.<br>VERIFICA TU CONEXIÓN Y RECARGA LA PÁGINA.</span></div></div>`;
+}
+</script>
+</body>
+</html>
