@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>TOROGOZ VF-1</title>
-<meta name="description" content="Modelo digital 3D interactivo y ficha técnica del robot TOROGOZ VF-1, verificador de facturas electrónicas para El Salvador. Ley de Tecnología Robótica, Art. 4.">
+<title>TOROGOZ DD-1</title>
+<meta name="description" content="Modelo digital 3D interactivo y ficha técnica del robot TOROGOZ DD-1, digitalizador de documentos físicos que protege datos sensibles y no almacena información. Ley de Tecnología Robótica, Art. 4.">
 <script>try{if(localStorage.getItem('torogoz-theme')==='light')document.documentElement.classList.add('light')}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -328,7 +328,7 @@ footer{border-top:1px solid var(--line);padding:48px 0 64px}
       <rect x="4" y="7" width="16" height="12" rx="3"/><circle cx="9.5" cy="13" r="1.4" fill="currentColor" stroke="none"/>
       <circle cx="14.5" cy="13" r="1.4" fill="currentColor" stroke="none"/><path d="M12 7V4"/><circle cx="12" cy="3" r="1.2" fill="currentColor" stroke="none"/>
     </svg>
-    <div><b>TOROGOZ <em>VF-1</em></b><span>VERIFICADOR DE FACTURACIÓN ELECTRÓNICA</span></div>
+    <div><b>TOROGOZ <em>DD-1</em></b><span>DIGITALIZADOR DE DOCUMENTOS</span></div>
   </a>
   <div class="nav-links">
     <a href="#modelo">MODELO 3D</a><a href="#ficha">FICHA</a><a href="#funciones">FUNCIONES</a>
@@ -348,18 +348,18 @@ footer{border-top:1px solid var(--line);padding:48px 0 64px}
 
   <div class="hero-head">
     <div class="kicker">MODELO DIGITAL TRIDIMENSIONAL · FASE III</div>
-    <h1>TOROGOZ <em>VF-1</em></h1>
-    <p class="sub">Robot de servicio para la lectura, verificación criptográfica y sellado de facturas electrónicas, diseñado para el régimen de facturación de El Salvador.</p>
+    <h1>TOROGOZ <em>DD-1</em></h1>
+    <p class="sub">Robot de servicio que escanea documentos físicos y los digitaliza en Word o PDF, protegiendo los datos personales y sensibles. No almacena nada: entrega el archivo por correo o código QR.</p>
     <div class="meta">
-      <span class="m-chip">CATEGORÍA: ROBOT DE SERVICIO</span>
-      <span class="m-chip">RIESGO: MÍNIMO</span>
+      <span class="m-chip">USO: ESPACIOS PÚBLICOS Y SERVICIOS</span>
+      <span class="m-chip">RIESGO: BÁSICO · ANIA</span>
       <span class="m-chip">ART. 4 · LEY DE TECNOLOGÍA ROBÓTICA</span>
       <span class="m-chip">EL SALVADOR</span>
     </div>
   </div>
 
   <div class="console">
-    <div class="c-head"><span class="c-dot" id="cDot"></span><span id="cStatus">SISTEMA LISTO — ESPERANDO COMPROBANTE</span></div>
+    <div class="c-head"><span class="c-dot" id="cDot"></span><span id="cStatus">SISTEMA LISTO — ESPERANDO DOCUMENTO</span></div>
     <div id="cLog"></div>
   </div>
 
@@ -392,7 +392,9 @@ footer{border-top:1px solid var(--line);padding:48px 0 64px}
     <div class="hud-g">
       <span class="hud-l">DEMOSTRACIÓN</span>
       <div class="hud-b">
-        <button class="btn primary" id="scanBtn">SIMULAR ESCANEO DE FACTURA</button>
+        <button class="btn on" id="duplexBtn" title="Alterna entre documento de una cara y de doble cara">DOBLE CARA</button>
+        <button class="btn" id="delivBtn" title="Alterna la entrega: QR de descarga o correo">ENTREGA: QR</button>
+        <button class="btn primary" id="scanBtn">SIMULAR DIGITALIZACIÓN</button>
       </div>
     </div>
   </div>
@@ -418,7 +420,7 @@ footer{border-top:1px solid var(--line);padding:48px 0 64px}
   </aside>
 
   <div id="loader"><div class="l-in">
-    <b>TOROGOZ <em>VF-1</em></b>
+    <b>TOROGOZ <em>DD-1</em></b>
     <div class="l-bar"><i></i></div>
     <span>CARGANDO MODELO 3D…</span>
   </div></div>
@@ -432,41 +434,44 @@ footer{border-top:1px solid var(--line);padding:48px 0 64px}
     <div class="s-head">
       <div class="s-kick">01 — FASE I <span>/ DISEÑO Y DESCRIPCIÓN</span></div>
       <h2>Ficha técnica del prototipo</h2>
-      <p>Hoja de datos del robot TOROGOZ VF-1: nombre comercial, descripción general, sector objetivo y la necesidad que atiende. El nombre rinde homenaje al torogoz, ave nacional de El Salvador.</p>
+      <p>Hoja de datos del robot TOROGOZ DD-1: nombre comercial, descripción general, sector objetivo y la necesidad que atiende. El nombre rinde homenaje al torogoz, ave nacional de El Salvador.</p>
     </div>
     <div class="f-grid">
       <div>
         <h3>Nombre comercial</h3>
-        <p><strong>TOROGOZ VF-1</strong> — «Verificador de Facturación, serie 1». Denominación propuesta para su identificación en el mercado salvadoreño.</p>
+        <p><strong>TOROGOZ DD-1</strong> — «Digitalizador de Documentos, serie 1». Denominación propuesta para su identificación en el mercado salvadoreño.</p>
         <h3>Descripción general</h3>
-        <p>TOROGOZ VF-1 es un robot de servicio móvil de interior (altura 1.28 m con antena, base de 0.60 m de diámetro, 38 kg) construido sobre un chasis de acero con tres ruedas omnidireccionales. Su cuerpo superior aloja un módulo de visión estéreo con dos cámaras y un emisor láser de línea, un panel táctil de operador de 7 pulgadas, una bandeja de alimentación de documentos y un brazo articulado con cabezal OCR. En el interior se integran un módulo de cómputo con acelerador de IA, una impresora térmica de validación y una batería intercambiable de 8 horas.</p>
-        <p>El robot se desplaza de forma autónoma entre puestos de atención, lee cualquier comprobante electrónico —impreso o en pantalla—, valida su sello digital, consulta el estado del emisor en línea y estampa físicamente un sello de verificación con QR de trazabilidad. Un ciclo completo toma menos de 10 segundos.</p>
+        <p>TOROGOZ DD-1 es un robot de servicio móvil de interior (altura 1.28 m con antena, base de 0.60 m de diámetro, 38 kg) construido sobre un chasis de acero con tres ruedas omnidireccionales. Su cuerpo superior aloja un módulo de visión estéreo con dos cámaras y un emisor láser de línea, un panel táctil de 7 pulgadas, una bandeja de alimentación de documentos y un brazo articulado con cabezal de escaneo. En el interior se integran un módulo de cómputo con acelerador de IA, una impresora térmica de comprobantes y una batería intercambiable de 8 horas.</p>
+        <p>El robot se desplaza entre puestos de atención y <strong>escanea documentos físicos para digitalizarlos</strong>: no solo los lee, sino que reconstruye el documento y lo convierte en un archivo Word o PDF. Detecta datos sensibles y personales y deja que el usuario los proteja. <strong>No almacena nada</strong>: el usuario ingresa un correo para recibir el archivo o escanea un QR para descargarlo, y el contenido se borra de su memoria al terminar.</p>
         <h3>Problema o necesidad que resuelve</h3>
         <ul class="prob">
-          <li>Comprobantes falsificados o alterados que circulan como soporte contable y de gastos en comercios e instituciones.</li>
-          <li>Verificación manual lenta y propensa a errores: transcribir a mano el código de generación de 32 caracteres para consultarlo en línea.</li>
-          <li>Las pequeñas y medianas empresas carecen de herramientas accesibles para auditar los comprobantes que reciben a diario.</li>
-          <li>La normativa de facturación electrónica exige validar y conservar comprobantes; los errores exponen a sanciones y pérdidas.</li>
+          <li>Oficinas, instituciones y empresas conservan gran cantidad de documentos solo en papel, lo que dificulta consultarlos, compartirlos y respaldarlos.</li>
+          <li>Digitalizar con escáneres comunes o en cibercafés expone datos personales y sensibles (DUI, NIT, datos de salud) a copias no controladas.</li>
+          <li>El escaneo convencional produce imágenes no editables; transcribir a mano es lento y propenso a errores.</li>
+          <li>Los servicios tradicionales almacenan lo escaneado, generando riesgo de filtración; las personas necesitan una alternativa que no conserve sus documentos.</li>
         </ul>
         <h3>Sector al que se dirige</h3>
         <div class="sectors">
-          <span class="stag">Comercio y retail</span><span class="stag">Contadurías y despachos</span>
-          <span class="stag">Cooperativas y bancos</span><span class="stag">Hoteles y restaurantes</span>
-          <span class="stag">Instituciones públicas</span><span class="stag">Logística y aduanas</span>
+          <span class="stag">Instituciones públicas</span><span class="stag">Educación y universidades</span>
+          <span class="stag">Salud (clínicas y hospitales)</span><span class="stag">Bancos y cooperativas</span>
+          <span class="stag">Contadurías y despachos legales</span><span class="stag">Notarías y registros</span>
           <span class="stag">Mesas de partes empresariales</span>
         </div>
       </div>
       <div>
         <div class="spec">
-          <div class="spec-bar"><span>HOJA DE DATOS</span><b>REV 1.0 · 2025</b></div>
+          <div class="spec-bar"><span>HOJA DE DATOS</span><b>REV 1.1 · 2026</b></div>
           <table>
             <tr><td>ALTURA (CON ANTENA)</td><td>1.28 m</td></tr>
             <tr><td>DIÁMETRO DE BASE</td><td>0.60 m</td></tr>
             <tr><td>PESO</td><td>38 kg</td></tr>
             <tr><td>VELOCIDAD MÁX.</td><td>1.2 m/s</td></tr>
             <tr><td>AUTONOMÍA</td><td>8 h (batería LiFePO₄ 960 Wh)</td></tr>
-            <tr><td>CICLO DE VERIFICACIÓN</td><td>&lt; 10 s por comprobante</td></tr>
-            <tr><td>RITMO DE LECTURA</td><td>hasta 12 comprobantes/min</td></tr>
+            <tr><td>CICLO DE DIGITALIZACIÓN</td><td>&lt; 10 s por página (captura + proceso)</td></tr>
+            <tr><td>RITMO DE DIGITALIZACIÓN</td><td>hasta 12 páginas/min</td></tr>
+            <tr><td>FORMATOS DE SALIDA</td><td>Word (.docx) · PDF</td></tr>
+            <tr><td>ENTREGA</td><td>correo cifrado · QR de un solo uso</td></tr>
+            <tr><td>ALMACENAMIENTO DE CONTENIDO</td><td>ninguno (solo RAM volátil)</td></tr>
             <tr><td>CONECTIVIDAD</td><td>5G · Wi-Fi 6 · Bluetooth 5.3</td></tr>
             <tr><td>ENTORNO DE OPERACIÓN</td><td>interior · 0 – 40 °C · IP54</td></tr>
             <tr><td>IDIOMA DE INTERFAZ</td><td>español (voz + táctil)</td></tr>
@@ -550,7 +555,7 @@ footer{border-top:1px solid var(--line);padding:48px 0 64px}
     <div class="s-head">
       <div class="s-kick">02 — FASE I <span>/ FUNCIONES DEL ROBOT</span></div>
       <h2>Qué hace, paso a paso</h2>
-      <p>El ciclo de verificación completa ocho pasos en menos de diez segundos, íntegramente sobre el módulo de cómputo interno. Cada función está vinculada a las piezas del modelo 3D que la hacen posible.</p>
+      <p>El ciclo completa ocho pasos: la captura y el procesamiento toman menos de diez segundos por página, íntegramente en el módulo de cómputo interno. Cada función está vinculada a las piezas del modelo 3D que la hacen posible.</p>
     </div>
     <div class="pipe"><div class="pipe-track" id="pipeTrack"></div></div>
     <div class="flist" id="flist"></div>
@@ -563,10 +568,10 @@ footer{border-top:1px solid var(--line);padding:48px 0 64px}
     <div class="s-head">
       <div class="s-kick">03 — FASE I <span>/ TECNOLOGÍAS UTILIZADAS</span></div>
       <h2>Arquitectura tecnológica</h2>
-      <p>Cuatro capas: percepción física, cómputo e inteligencia artificial en el borde, datos e integración con el Estado, y comunicación segura. La imagen del comprobante nunca sale del robot.</p>
+      <p>Cuatro capas: percepción física, cómputo e inteligencia artificial en el borde, generación y entrega del archivo, y comunicación segura. El contenido del documento nunca se guarda: se procesa en memoria y se entrega.</p>
     </div>
     <div id="layers"></div>
-    <div class="std"><b>Estándares y técnicas considerados:</b> ISO 13482 (robots de servicio personal) · ISO/IEC 27001 (gestión de seguridad de la información) · AES-256 en reposo · TLS 1.3 en tránsito · firmas digitales PKI · hash encadenado SHA-256 · OCR por redes Transformer (TrOCR) · SLAM con LiDAR.</div>
+    <div class="std"><b>Estándares y técnicas considerados:</b> ISO 13482 (robots de servicio) · ISO/IEC 27001 (seguridad de la información) · ISO/IEC 27701 (privacidad) · TLS 1.3 · correo cifrado · AES-256 en trámite temporal · OCR por redes Transformer (TrOCR) · reconocimiento de entidades (NER) para datos sensibles · SLAM con LiDAR.</div>
   </div>
 </section>
 
@@ -595,20 +600,20 @@ footer{border-top:1px solid var(--line);padding:48px 0 64px}
     <div class="s-head">
       <div class="s-kick">05 — FASE II <span>/ ANÁLISIS JURÍDICO</span></div>
       <h2>Marco legal y cumplimiento</h2>
-      <p>Clasificación de riesgo, disposiciones aplicables, registro y supervisión, y protección de datos conforme a la Ley de Tecnología Robótica de El Salvador y la normativa conexa.</p>
+      <p>Clasificación de riesgo, disposiciones aplicables, registro ante la ANIA y protección de datos conforme a la Ley de Tecnología Robótica de El Salvador y la normativa conexa.</p>
     </div>
 
     <div class="lblock">
       <h3>5.1 · Clasificación de riesgo</h3>
-      <div class="lsub">ART. 4 · LEY DE TECNOLOGÍA ROBÓTICA — CATEGORÍA Y NIVEL</div>
+      <div class="lsub">ART. 4 · LEY DE TECNOLOGÍA ROBÓTICA — USO Y NIVEL DE RIESGO (CLASIFICA LA ANIA)</div>
       <div class="risk">
-        <div class="stamp">Riesgo mínimo<small>ROBOT DE SERVICIO · USO COMERCIAL / OFIMÁTICO</small></div>
+        <div class="stamp">Riesgo básico<small>OPERACIÓN EN ESPACIOS DE ACCESO PÚBLICO · SERVICIO A PERSONAS</small></div>
         <div class="risk-just">
           <ul>
-            <li>No aplica fuerza ni manipulación física sobre personas, animales o bienes ajenos: su interacción física se limita a papel.</li>
-            <li>No toma decisiones trascendentes de forma autónoma: todo veredicto puede ser revisado y revertido por una persona (supervisión humana por diseño).</li>
-            <li>Opera a velocidad limitada (1.2 m/s) en espacios delimitados, con detección redundante de obstáculos y paro de emergencia físico.</li>
-            <li>Tratamiento de datos minimizado: la imagen del comprobante se destruye al extraer los campos; no se identifican personas.</li>
+            <li>Encaja en el Art. 4: opera en espacios de acceso público (oficinas, notarías, instituciones) e interactúa directamente con personas en actividades de servicio.</li>
+            <li>La ANIA clasifica en riesgo básico, intermedio o alto según naturaleza, autonomía e impacto; aquí no hay daño físico posible: solo manipula papel y su velocidad es de 1.2 m/s.</li>
+            <li>Primacía humana (Art. 6): el usuario decide qué se digitaliza, qué datos se ocultan y cómo se entrega; ninguna decisión se toma sin su consentimiento.</li>
+            <li>Datos sensibles protegidos por diseño: el robot no almacena contenido; lo entrega y lo destruye de su memoria.</li>
           </ul>
         </div>
       </div>
@@ -618,12 +623,12 @@ footer{border-top:1px solid var(--line);padding:48px 0 64px}
       <h3>5.2 · Cumplimiento legal</h3>
       <div class="lsub">DISPOSICIONES APLICABLES Y FORMA DE SATISFACERLAS</div>
       <dl class="dl">
-        <div><dt>Categorización y registro (Art. 4)</dt><dd>Inscripción como robot de servicio ante la autoridad competente antes de operar comercialmente, manteniendo la información técnica disponible para supervisión.</dd></div>
-        <div><dt>Seguridad de operación</dt><dd>Paro de emergencia tipo seta, parachoques con sensor de contacto, velocidad limitada y percepción redundante (LiDAR + ultrasonido) conforme a las buenas prácticas de ISO 13482.</dd></div>
-        <div><dt>Transparencia e identificación</dt><dd>Placa de identificación visible, anillo LED de estado y comunicación clara de su condición de robot a las personas con las que interactúa.</dd></div>
-        <div><dt>Trazabilidad</dt><dd>Bitácora inalterable con hash encadenado SHA-256 de cada actuación, conservada según los plazos de la normativa fiscal aplicable.</dd></div>
-        <div><dt>Facturación electrónica y fiscal</dt><dd>Interoperabilidad con los servicios de la DGII y el FESV conforme a la normativa de facturación electrónica; conservación de comprobantes según el Código de Comercio.</dd></div>
-        <div><dt>Delitos informáticos</dt><dd>Hardening del sistema embebido, firmware firmado y plan de respuesta a incidentes alineado con la Ley Especial contra Delitos Informáticos.</dd></div>
+        <div><dt>Ámbito y categoría (Art. 4)</dt><dd>La versión comercial del robot es una tecnología robótica de servicio en espacios públicos y comerciales. Este trabajo es un modelo digital; los prototipos académicos que no salen de las instalaciones quedan exceptuados (Art. 5), pero el diseño se elabora ya conforme a la ley.</dd></div>
+        <div><dt>Primacía humana (Art. 6)</dt><dd>Consentimiento expreso en pantalla antes de capturar, modo manual supervisado y botón de cancelar en cualquier etapa, con devolución inmediata del original.</dd></div>
+        <div><dt>Normas técnicas de seguridad</dt><dd>Diseño alineado con ISO 13482 (robots de servicio): paro de emergencia, parachoques con sensor, velocidad limitada y percepción redundante, sujetos a las normas que emita la ANIA por categoría de riesgo.</dd></div>
+        <div><dt>Transparencia e identificación</dt><dd>Placa de identificación, anillo LED de estado y aviso claro de que es un robot que procesa documentos y qué hace con ellos.</dd></div>
+        <div><dt>Protección de datos personales</dt><dd>Tratamiento conforme a la normativa salvadoreña de datos personales: consentimiento, finalidad única, minimización, seguridad y no conservación. Detalle en 5.4.</dd></div>
+        <div><dt>Delitos informáticos</dt><dd>Hardening del sistema embebido, firmware firmado y plan de respuesta a incidentes alineado con la Ley Especial contra Delitos Informáticos y Conexos.</dd></div>
       </dl>
     </div>
 
@@ -632,12 +637,12 @@ footer{border-top:1px solid var(--line);padding:48px 0 64px}
       <div class="lsub">AUTORIDADES COMPETENTES SEGÚN EL OBJETO DEL ROBOT</div>
       <div class="two-col">
         <div>
-          <p><strong>Registro nacional de robots.</strong> Conforme a la Ley de Tecnología Robótica, el prototipo se inscribirá ante la autoridad competente que la ley designe, como condición previa a su operación comercial, presentando la ficha técnica, la clasificación de riesgo y el plan de contingencia.</p>
-          <p><strong>DGII · Ministerio de Hacienda.</strong> Por su objeto, se coordinará la interoperabilidad de consultas en línea del estado de emisores y documentos, conforme al régimen de facturación electrónica vigente.</p>
+          <p><strong>ANIA · Agencia Nacional de Inteligencia Artificial.</strong> Es la autoridad que aplica la Ley de Tecnología Robótica (Art. 7): ante ella se inscribe el robot y se somete la ficha técnica, la clasificación de riesgo y el plan de contingencia antes de operar comercialmente.</p>
+          <p><strong>Supervisión de la ANIA.</strong> Mantener disponible la información técnica, atender sus requerimientos y adoptar las normas técnicas y códigos de conducta que emita para la categoría de riesgo básico.</p>
         </div>
         <div>
-          <p><strong>Centro Nacional de Registros.</strong> Registro de la marca comercial «TOROGOZ VF-1» ante la oficina de propiedad intelectual, para proteger la denominación en el mercado.</p>
-          <p><strong>Supervisión operativa.</strong> Responsable técnico designado, póliza de responsabilidad civil, mantenimiento preventivo documentado y auditorías internas periódicas que respalden la supervisión de la autoridad.</p>
+          <p><strong>Centro Nacional de Registros.</strong> Registro de la marca comercial «TOROGOZ DD-1» ante la oficina de propiedad intelectual para proteger la denominación en el mercado.</p>
+          <p><strong>Supervisión operativa interna.</strong> Responsable técnico designado, póliza de responsabilidad civil, mantenimiento preventivo documentado y auditorías internas periódicas.</p>
         </div>
       </div>
     </div>
@@ -646,11 +651,12 @@ footer{border-top:1px solid var(--line);padding:48px 0 64px}
       <h3>5.4 · Protección de datos personales</h3>
       <div class="lsub">PRIVACIDAD, CONFIDENCIALIDAD Y SEGURIDAD DE LA INFORMACIÓN</div>
       <dl class="dl">
-        <div><dt>Minimización</dt><dd>Solo se extraen los campos del comprobante; la imagen se destruye al finalizar el ciclo y jamás se envía a la nube. No se recopilan datos biométricos.</dd></div>
-        <div><dt>Cifrado</dt><dd>AES-256 en reposo y TLS 1.3 en tránsito; claves custodiadas en módulo seguro del propio equipo.</dd></div>
-        <div><dt>Retención y supresión</dt><dd>Retención configurable según la normativa fiscal, con borrado programado verificado y certificable.</dd></div>
-        <div><dt>Control de acceso</dt><dd>Roles diferenciados (RBAC) para operador, técnico y auditoría, con bitácora de accesos inviolable.</dd></div>
-        <div><dt>Derechos de las personas</dt><dd>Atención de derechos de acceso, rectificación y supresión por el responsable designado, con aviso de privacidad visible en el panel del robot.</dd></div>
+        <div><dt>Sin almacenamiento</dt><dd>El contenido del documento vive solo en memoria volátil durante el proceso. Se entrega por correo o QR y se elimina de la RAM; no existe base de datos de documentos, así que no hay información que filtrar o conservar.</dd></div>
+        <div><dt>Detección de datos sensibles</dt><dd>La IA local identifica DUI, NIT, direcciones, datos de salud, firmas y otros datos personales, y ofrece al usuario ocultarlos (enmascarar) antes de generar el archivo.</dd></div>
+        <div><dt>Consentimiento y finalidad</dt><dd>El usuario acepta en pantalla un aviso de privacidad; los datos se usan únicamente para digitalizar y entregar ese documento, nunca para otro fin ni para entrenar modelos.</dd></div>
+        <div><dt>Entrega segura</dt><dd>Correo enviado por canal cifrado sin copia en el robot, o QR de un solo uso con vencimiento corto (p. ej. 10 minutos) que sirve el archivo directamente desde la memoria del robot y se invalida tras la descarga.</dd></div>
+        <div><dt>Cifrado y acceso</dt><dd>TLS 1.3 en tránsito, claves en módulo seguro y roles diferenciados (RBAC); la bitácora registra solo eventos (hora, estado), nunca contenido.</dd></div>
+        <div><dt>Derechos de las personas</dt><dd>Información clara, posibilidad de cancelar y atención de reclamos por el responsable designado; al no haber copia, el derecho de supresión se cumple por diseño.</dd></div>
       </dl>
     </div>
   </div>
@@ -669,11 +675,11 @@ footer{border-top:1px solid var(--line);padding:48px 0 64px}
         <div class="secgroup">
           <h4>TÉCNICAS</h4>
           <ul>
-            <li>Firmware firmado criptográficamente y arranque verificado</li>
-            <li>Actualizaciones OTA con verificación de firma</li>
-            <li>Cifrado extremo a extremo y aislamiento de segmentos OT/IT</li>
-            <li>Hardening del sistema embebido y superficie de ataque mínima</li>
-            <li>Bitácora hash-encadenada inalterable</li>
+            <li>Procesamiento en memoria volátil (RAM): ningún contenido se escribe en disco</li>
+            <li>Firmware firmado y arranque verificado; actualizaciones OTA firmadas</li>
+            <li>Cifrado TLS 1.3 en correo y enlaces; QR de un solo uso con vencimiento</li>
+            <li>Aislamiento de segmentos OT/IT y superficie de ataque mínima</li>
+            <li>Bitácora de eventos sin contenido (hash SHA-256 encadenado)</li>
           </ul>
         </div>
         <div class="secgroup">
@@ -703,12 +709,12 @@ footer{border-top:1px solid var(--line);padding:48px 0 64px}
           <table class="dt ct">
             <thead><tr><th>ESCENARIO</th><th>PROTOCOLO DE RESPUESTA</th></tr></thead>
             <tbody>
-              <tr><td><b>Falla del escáner OCR</b></td><td>Conmutación automática a lectura por visión estéreo; generación de ticket técnico; continúa en modo asistido sin detener el servicio.<span class="resp">RESPONSABLE: TÉCNICO DE GUARDIA</span></td></tr>
-              <tr><td><b>Error de software / veredicto dudoso</b></td><td>Reinicio controlado; el documento se retiene en bandeja y se deriva a revisión manual; incidente registrado en bitácora.<span class="resp">RESPONSABLE: OPERADOR DESIGNADO</span></td></tr>
-              <tr><td><b>Ciberataque o compromiso</b></td><td>Aislamiento de red en modo «fail-closed»; notificación al responsable y a la autoridad competente; restauración desde bitácora verificada.<span class="resp">RESPONSABLE: OFICIAL DE SEGURIDAD</span></td></tr>
-              <tr><td><b>Pérdida de conectividad</b></td><td>Modo diferido: validación criptográfica local y cola de consultas a DGII que se procesan al restablecerse el enlace.<span class="resp">RESPONSABLE: SISTEMA (AUTOMÁTICO)</span></td></tr>
-              <tr><td><b>Falla de energía</b></td><td>Alerta sonora y visual; retorno autónomo a la estación de acoplamiento; el documento en curso se retiene de forma segura.<span class="resp">RESPONSABLE: SISTEMA (AUTOMÁTICO)</span></td></tr>
-              <tr><td><b>Incidente con una persona</b></td><td>Paro de emergencia; retención del evento en bitácora; protocolo de notificación y revisión inmediata del entorno operativo.<span class="resp">RESPONSABLE: CUALQUIER PERSONA / OPERADOR</span></td></tr>
+              <tr><td><b>Falla del escáner OCR</b></td><td>Conmutación a captura por visión estéreo; el documento no se retiene y se devuelve al usuario; ticket técnico automático y continuidad en modo asistido.<span class="resp">RESPONSABLE: TÉCNICO DE GUARDIA</span></td></tr>
+              <tr><td><b>Error de software / digitalización defectuosa</b></td><td>Reinicio controlado; se purga la memoria volátil, se devuelve el original y se ofrece repetir el proceso o derivarlo a atención manual.<span class="resp">RESPONSABLE: OPERADOR DESIGNADO</span></td></tr>
+              <tr><td><b>Ciberataque o compromiso</b></td><td>Aislamiento de red «fail-closed»; borrado inmediato de la RAM y de enlaces activos; notificación al responsable y a la ANIA; restauración desde firmware verificado.<span class="resp">RESPONSABLE: OFICIAL DE SEGURIDAD</span></td></tr>
+              <tr><td><b>Correo inválido o QR expirado</b></td><td>Se informa en pantalla y se permite reintentar el envío mientras el archivo siga en memoria; vencido el plazo, el archivo se destruye y se repite la digitalización.<span class="resp">RESPONSABLE: SISTEMA (AUTOMÁTICO)</span></td></tr>
+              <tr><td><b>Falla de energía</b></td><td>Alerta sonora y visual; al ser memoria volátil, el contenido se pierde por diseño (nada queda almacenado); el original se libera y el robot vuelve a su estación.<span class="resp">RESPONSABLE: SISTEMA (AUTOMÁTICO)</span></td></tr>
+              <tr><td><b>Incidente con una persona</b></td><td>Paro de emergencia; registro del evento sin contenido; notificación y revisión inmediata del entorno operativo.<span class="resp">RESPONSABLE: CUALQUIER PERSONA / OPERADOR</span></td></tr>
             </tbody>
           </table>
         </div>
@@ -722,8 +728,8 @@ footer{border-top:1px solid var(--line);padding:48px 0 64px}
 <footer>
   <div class="wrap f-grid2">
     <div class="f-col">
-      <b>TOROGOZ <em>VF-1</em></b>
-      <p>Robot verificador de facturación electrónica · modelo digital tridimensional interactivo construido con Three.js, sin backend y de archivo único.</p>
+      <b>TOROGOZ <em>DD-1</em></b>
+      <p>Robot digitalizador de documentos físicos con protección de datos personales y entrega sin almacenamiento · modelo digital tridimensional interactivo construido con Three.js, sin backend y de archivo único.</p>
     </div>
     <div class="f-col">
       <div class="mono"><b>TRABAJO ACADÉMICO</b></div>
@@ -753,55 +759,55 @@ const CATS={
 const pad=n=>String(n).padStart(2,'0');
 
 const DEFS=[
-{id:'vision',n:1,name:'Módulo de visión estéreo',cat:'Percepción',comp:'2 × cámara global-shutter 12 MP + proyector IR',mat:'Carcasa ABS-PC · lentes de vidrio',fn:'F1 · Lectura óptica universal',s:'Captura el comprobante impreso o en pantalla y corrige su geometría.',d:'Es el «rostro» del robot: dos cámaras sincronizadas fotografían el comprobante —impreso o mostrado en un teléfono— mientras el proyector infrarrojo reconstruye la geometría del documento. Esto permite corregir perspectiva, pliegues y reflejos antes de entregar la imagen al motor OCR.'},
-{id:'laser',n:2,name:'Emisor de línea láser',cat:'Percepción',comp:'Diodo láser de línea 650 nm · clase 2',mat:'Aluminio · ventana de policarbonato',fn:'F1 · Lectura óptica universal',s:'Proyecta una línea estructurada para medir curvatura e inclinación del papel.',d:'Durante el escaneo proyecta una línea de luz estructurada sobre el documento. Con ella el robot mide la curvatura e inclinación del papel y ajusta el enfoque de las cámaras, garantizando una lectura nítida incluso con comprobantes arrugados o gastados.'},
-{id:'antena',n:3,name:'Antena de comunicaciones 5G / Wi-Fi 6',cat:'Conectividad',comp:'Módulo 5G · Wi-Fi 6 · Bluetooth 5.3',mat:'Mástil PA-GF30 · punta LED indicadora',fn:'F3 · Consulta en línea',s:'Enlace cifrado con DGII/FESV, telemetría y actualizaciones OTA.',d:'Mantiene la comunicación cifrada del robot con los servicios en línea de la DGII y del FESV para consultar el estado de emisores y documentos. También transporta la telemetría de operación y las actualizaciones de firmware firmadas (OTA).'},
-{id:'neck',n:4,name:'Cuello servoarticulado (2 GDL)',cat:'Estructura',comp:'Servos industriales · pan / tilt',mat:'Aluminio anodizado',fn:'F1 · Lectura óptica universal',s:'Orienta el módulo de visión hacia la bandeja, el usuario o la ruta.',d:'Orienta la cabeza en dos ejes para enfocar la bandeja de documentos, seguir al usuario durante la interacción o revisar la zona de desplazamiento antes de moverse. Su movimiento suave y de recorrido limitado forma parte del diseño seguro del robot.'},
-{id:'panel',n:5,name:'Panel táctil de operador (7″)',cat:'Interacción',comp:'Pantalla táctil 7″ · 1000 nits',mat:'Vidrio templado 2.5D',fn:'F8 · Interacción accesible',s:'Interfaz principal: estado, configuración, modo manual y reportes.',d:'Es la interfaz con la persona usuaria: muestra el avance de cada verificación, permite configurar el equipo, activar el modo manual asistido y exportar reportes. Incluye guía por voz en español para usuarios con baja visión.'},
-{id:'ledring',n:6,name:'Anillo LED de estado',cat:'Interacción',comp:'24 LED RGB direccionables',mat:'Difusor de policarbonato',fn:'F8 · Interacción accesible',s:'Semáforo del ciclo: ámbar = procesando · verde = válido · rojo = alerta.',d:'Anillo luminoso visible desde cualquier ángulo que comunica el estado del robot sin necesidad de leer la pantalla: ámbar mientras procesa, verde cuando el comprobante es válido y rojo ante una alerta o anomalía.'},
-{id:'qr',n:7,name:'Lector QR dedicado',cat:'Percepción',comp:'Cámara macro 8 MP + iluminación IR',mat:'Lente de vidrio · ABS-PC',fn:'F2 · Verificación criptográfica',s:'Decodifica el código de generación impreso en el comprobante.',d:'Cámara macro especializada que lee el código QR impreso en los comprobantes electrónicos salvadoreños. De él se extrae el código de generación, insumo básico de la verificación criptográfica del documento.'},
-{id:'tray',n:8,name:'Bandeja de alimentación de documentos',cat:'Estructura',comp:'Rieles guía + sensor de presencia IR',mat:'Aluminio anodizado · ABS',fn:'F1 · Lectura óptica universal',s:'Recibe y centra el comprobante; sus sensores disparan el escaneo.',d:'Superficie inclinada donde se deposita el comprobante. Los rieles centran el papel y el sensor de presencia detecta su llegada, disparando automáticamente el ciclo de verificación sin botones de por medio.'},
-{id:'armocr',n:9,name:'Brazo articulado con cabezal OCR',cat:'Manipulación',comp:'Brazo de 3 GDL + cámara lineal',mat:'Aluminio · articulaciones de acero',fn:'F1 · Lectura óptica universal',s:'Escanea el documento línea a línea con cámara lineal de alta resolución.',d:'Extiende el alcance de lectura: un cabezal con cámara lineal recorre el documento línea a línea para un OCR de máxima fidelidad, alcanzando hasta 12 comprobantes por minuto incluso con impresiones de baja calidad.'},
-{id:'grip',n:10,name:'Pinza manipuladora de documentos',cat:'Manipulación',comp:'Pinza de 2 dedos con sensor de fuerza',mat:'Aluminio · dedos de TPU',fn:'F5 · Sello físico de validación',s:'Sujeta, voltea y expulsa el papel sin dañarlo.',d:'Manipula el documento durante el ciclo: lo voltea para verificar el reverso, lo alinea para el sellado y lo devuelve al finalizar. La realimentación de fuerza permite manejar papeles delicados o ya deteriorados.'},
-{id:'print',n:11,name:'Ranura de validación térmica',cat:'Interacción',comp:'Impresora térmica directa · 203 dpi',mat:'Chapa de acero · cabezal cerámico',fn:'F5 · Sello físico de validación',s:'Imprime el sello «VERIFICADO» con QR de trazabilidad.',d:'Al concluir una verificación exitosa, imprime sobre el comprobante un sello térmico «VERIFICADO» con fecha, hora y un código QR que enlaza con el registro correspondiente de la bitácora.'},
+{id:'vision',n:1,name:'Módulo de visión estéreo',cat:'Percepción',comp:'2 × cámara global-shutter 12 MP + proyector IR',mat:'Carcasa ABS-PC · lentes de vidrio',fn:'F1 · Captura óptica y corrección',s:'Fotografía el documento y corrige perspectiva, pliegues y reflejos.',d:'Es el «rostro» del robot: dos cámaras sincronizadas capturan el documento físico mientras el proyector infrarrojo reconstruye su geometría. Así se corrigen perspectiva, pliegues y reflejos antes de pasar la imagen al motor OCR, que la procesa solo en memoria.'},
+{id:'laser',n:2,name:'Emisor de línea láser',cat:'Percepción',comp:'Diodo láser de línea 650 nm · clase 2',mat:'Aluminio · ventana de policarbonato',fn:'F1 · Captura óptica y corrección',s:'Proyecta una línea estructurada para medir curvatura e inclinación del papel.',d:'Proyecta una línea de luz estructurada sobre la hoja para medir su curvatura e inclinación y ajustar el enfoque, logrando una digitalización nítida incluso con papeles arrugados o gastados.'},
+{id:'antena',n:3,name:'Antena de comunicaciones 5G / Wi-Fi 6',cat:'Conectividad',comp:'Módulo 5G · Wi-Fi 6 · Bluetooth 5.3',mat:'Mástil PA-GF30 · punta LED indicadora',fn:'F4 · Entrega sin almacenamiento',s:'Envía el archivo por correo cifrado y sirve el QR de descarga.',d:'Es el enlace de comunicaciones del robot: envía el archivo Word o PDF al correo indicado por el usuario, por canal cifrado y sin conservar copia, y habilita la descarga temporal mediante el QR. También recibe actualizaciones de firmware firmadas (OTA).'},
+{id:'neck',n:4,name:'Cuello servoarticulado (2 GDL)',cat:'Estructura',comp:'Servos industriales · pan / tilt',mat:'Aluminio anodizado',fn:'F1 · Captura óptica y corrección',s:'Orienta el módulo de visión hacia la bandeja, el usuario o la ruta.',d:'Orienta la cabeza en dos ejes para enfocar la bandeja de documentos, atender al usuario durante la interacción o revisar la ruta antes de moverse. Su recorrido limitado forma parte del diseño seguro.'},
+{id:'panel',n:5,name:'Panel táctil de operador (7″)',cat:'Interacción',comp:'Pantalla táctil 7″ · 1000 nits',mat:'Vidrio templado 2.5D',fn:'F3 · F4 · F8',s:'Consentimiento, ingreso del correo, datos a ocultar, formato y QR de descarga.',d:'Es la interfaz con la persona: muestra el aviso de privacidad y recoge su consentimiento, permite escribir el correo de destino, elegir Word o PDF, decidir qué datos sensibles ocultar y mostrar el QR de descarga. Incluye guía por voz en español.'},
+{id:'ledring',n:6,name:'Anillo LED de estado',cat:'Interacción',comp:'24 LED RGB direccionables',mat:'Difusor de policarbonato',fn:'F8 · Interacción accesible',s:'Semáforo del ciclo: ámbar = digitalizando · verde = entregado · rojo = alerta.',d:'Anillo luminoso visible desde cualquier ángulo que comunica el estado sin leer la pantalla: ámbar mientras digitaliza, verde cuando el documento fue entregado y rojo ante una alerta o falla.'},
+{id:'qr',n:7,name:'Cámara macro de detalle',cat:'Percepción',comp:'Cámara macro 8 MP + iluminación IR',mat:'Lente de vidrio · ABS-PC',fn:'F1 · Captura óptica y corrección',s:'Capta letra pequeña, sellos y códigos de barras/QR del documento.',d:'Cámara macro que lee con detalle letra pequeña, sellos, firmas y códigos QR o de barras impresos en el documento original, mejorando la fidelidad del texto reconstruido.'},
+{id:'tray',n:8,name:'Bandeja de alimentación de documentos',cat:'Estructura',comp:'Rieles guía + sensor de presencia IR',mat:'Aluminio anodizado · ABS',fn:'F1 · Captura óptica y corrección',s:'Recibe y centra el documento; sus sensores disparan el escaneo.',d:'Superficie inclinada donde se deposita el documento. Los rieles lo centran y el sensor de presencia detecta su llegada para iniciar el ciclo. El original nunca se retiene: se devuelve al usuario.'},
+{id:'armocr',n:9,name:'Brazo articulado con cabezal de escaneo',cat:'Manipulación',comp:'Brazo de 3 GDL + cámara lineal',mat:'Aluminio · articulaciones de acero',fn:'F1 · Captura óptica y corrección',s:'Escanea el documento línea a línea con cámara lineal de alta resolución.',d:'Un cabezal con cámara lineal recorre el documento línea a línea para una digitalización de máxima fidelidad, de hasta 12 páginas por minuto, incluso con impresiones de baja calidad.'},
+{id:'grip',n:10,name:'Pinza manipuladora de documentos',cat:'Manipulación',comp:'Pinza de 2 dedos con sensor de fuerza',mat:'Aluminio · dedos de TPU',fn:'F1 · Captura óptica y corrección',s:'Sujeta y voltea la hoja de doble cara; devuelve el original sin dañarlo.',d:'Manipula el documento durante el ciclo: lo voltea para capturar el reverso, lo alinea y lo devuelve al usuario al finalizar. La realimentación de fuerza permite manejar papeles delicados o deteriorados.'},
+{id:'print',n:11,name:'Ranura de comprobante de entrega',cat:'Interacción',comp:'Impresora térmica directa · 203 dpi',mat:'Chapa de acero · cabezal cerámico',fn:'F5 · Comprobante de entrega',s:'Imprime un comprobante con el QR de descarga del archivo.',d:'Al concluir, imprime un comprobante con fecha, hora y un código QR de un solo uso para descargar el archivo digitalizado. El comprobante no contiene datos del documento y facilita la entrega a quien no desea usar correo.'},
 {id:'lidar',n:12,name:'Sensor LiDAR 360°',cat:'Percepción',comp:'LiDAR de 360° · alcance 30 m',mat:'Carcasa de aluminio',fn:'F7 · Desplazamiento autónomo',s:'Mapea el entorno (SLAM) para desplazarse con seguridad.',d:'Su anillo giratorio escanea el entorno en 360° para construir el mapa de navegación (SLAM). Gracias a él, el robot se desplaza entre puestos de trabajo y esquiva obstáculos con anticipación.'},
 {id:'ultra',n:13,name:'Sensores ultrasónicos (×6)',cat:'Seguridad',comp:'Transductores de 40 kHz',mat:'Carcasa POM',fn:'F7 · Desplazamiento autónomo',s:'Detección redundante de obstáculos a nivel de suelo.',d:'Anillo de seis transductores que cubre el nivel del suelo: personas, maletas o mobiliario bajo que el LiDAR no alcanza a ver. Constituye una capa redundante de seguridad que detiene la marcha antes del contacto.'},
 {id:'chassis',n:14,name:'Chasis estructural + parachoques',cat:'Seguridad',comp:'Acero HSLA · parachoques con sensor de contacto',mat:'Acero · elastómero TPE',fn:'F7 · Desplazamiento autónomo',s:'Estructura portante; el parachoques corta motores al contacto.',d:'Columna vertebral del robot: aloja los módulos internos y soporta la estructura completa. El parachoques perimetral naranja integra un sensor de contacto que, ante el menor golpe, corta la potencia de los motores de inmediato.'},
 {id:'wheels',n:15,name:'Ruedas omnidireccionales + motores hub (×3)',cat:'Estructura',comp:'3 ruedas holonómicas con motor hub',mat:'Nylon · caucho de poliuretano',fn:'F7 · Desplazamiento autónomo',s:'Desplazamiento holonómico de 1.2 m/s entre estaciones.',d:'Tres ruedas holonómicas con motor integrado permiten desplazarse —y girar sobre el propio eje— a 1.2 m/s por pasillos y oficinas, y retornar de forma autónoma a la estación de acoplamiento para recarga.'},
-{id:'edge',n:16,name:'Módulo de cómputo Edge AI',cat:'Cómputo',comp:'SoC ARM + NPU de 32 TOPS · 16 GB RAM',mat:'Módulo disipado · IP54',fn:'F1 · F4 · F6',s:'OCR e inferencia de anomalías dentro del propio robot, sin nube.',d:'El cerebro del TOROGOZ: ejecuta localmente el motor OCR, las reglas de validación y el clasificador de anomalías. Al no depender de la nube para la inferencia, la imagen del comprobante nunca sale del robot.'},
+{id:'edge',n:16,name:'Módulo de cómputo Edge AI',cat:'Cómputo',comp:'SoC ARM + NPU de 32 TOPS · 16 GB RAM',mat:'Módulo disipado · IP54',fn:'F2 · F3 · F6',s:'OCR, detección de datos sensibles y borrado de memoria, sin nube.',d:'El cerebro del TOROGOZ: ejecuta localmente el OCR, la reconstrucción del documento, la detección de datos sensibles y la generación del Word/PDF, todo en memoria volátil. Al terminar, purga la RAM: el documento nunca sale del robot ni se guarda.'},
 {id:'batt',n:17,name:'Batería LiFePO₄ intercambiable',cat:'Energía',comp:'Paquete de 960 Wh con BMS',mat:'Carcasa de aluminio',fn:'Alimentación del sistema',s:'8 horas de operación con intercambio en caliente.',d:'Alimenta 8 horas de operación continua. Al agotarse, el robot regresa solo a su estación de acoplamiento; en operación intensiva puede intercambiarse en caliente por una unidad cargada en menos de un minuto.'},
 {id:'charge',n:18,name:'Puerto de acoplamiento de carga',cat:'Energía',comp:'Contactos chapados + guía de alineación',mat:'Latón bañado en oro',fn:'Alimentación del sistema',s:'Conexión con la estación de acoplamiento de carga.',d:'Punto de contacto con la estación de acoplamiento. El robot se alinea automáticamente mediante la guía física y reporta de forma continua el estado de su batería al sistema de gestión.'},
-{id:'estop',n:19,name:'Botón de paro de emergencia',cat:'Seguridad',comp:'Paro tipo seta con retención mecánica',mat:'ABS · contactos de plata',fn:'Seguridad operativa',s:'Corte físico de la potencia de los actuadores de movimiento.',d:'Corta físicamente la alimentación de los motores de desplazamiento. Es el control de último recurso que la normativa de seguridad exige para robots que comparten espacio con personas.'}
+{id:'estop',n:19,name:'Botón de paro de emergencia',cat:'Seguridad',comp:'Paro tipo seta con retención mecánica',mat:'ABS · contactos de plata',fn:'Seguridad operativa',s:'Corte físico de la potencia de los actuadores de movimiento.',d:'Corta físicamente la alimentación de los motores de desplazamiento. Es el control de último recurso para un robot que opera en espacios compartidos con personas.'}
 ];
 const DEF=Object.fromEntries(DEFS.map(d=>[d.id,d]));
 
 const FUNCS=[
-{id:'F1',t:'Lectura óptica universal',c:'OCR',d:'Lee comprobantes impresos —incluso gastados, arrugados o con poca tinta— y también los mostrados en la pantalla de un teléfono, mediante un motor OCR basado en redes Transformer con corrección automática de perspectiva y reflejos. Procesa hasta 12 documentos por minuto.',p:[1,2,4,8,9,10]},
-{id:'F2',t:'Verificación criptográfica',c:'SEGURIDAD',d:'Decodifica el código de generación y valida el sello digital del comprobante contra las especificaciones del Firmador Electrónico de El Salvador (FESV). Esto descarta de inmediato facturas falsificadas o alteradas.',p:[7,16]},
-{id:'F3',t:'Consulta en línea del emisor',c:'INTEGRACIÓN',d:'Verifica en tiempo real ante la DGII el estado del NIT/NRC del emisor y la coherencia del documento, sobre un canal cifrado TLS 1.3 con caché local para no saturar el servicio.',p:[3,16]},
-{id:'F4',t:'Detección de anomalías (ML)',c:'INTELIGENCIA',d:'Un modelo de aprendizaje automático evalúa cada comprobante y su contexto: duplicados, montos fuera de patrón, series no consecutivas y fechas incoherentes. Devuelve un puntaje de riesgo explicable, no una caja negra.',p:[16]},
-{id:'F5',t:'Sello físico de validación',c:'SALIDA',d:'Cuando el veredicto es positivo, imprime sobre el documento un sello térmico «VERIFICADO» con fecha, hora y un QR que enlaza al registro en la bitácora. El papel vuelve a manos del usuario en segundos.',p:[10,11]},
-{id:'F6',t:'Bitácora de auditoría',c:'TRAZABILIDAD',d:'Cada verificación queda registrada con hash SHA-256 encadenado: un registro inalterable y exportable que facilita auditorías internas y requerimientos de la autoridad fiscal.',p:[16,5]},
+{id:'F1',t:'Captura óptica y corrección',c:'ESCANEO',d:'Captura documentos físicos —incluso gastados, arrugados o con poca tinta— con visión estéreo, láser de línea y cabezal lineal, corrigiendo perspectiva, pliegues y reflejos. Si el documento es de doble cara, la pinza voltea la hoja para capturar ambas caras. El original se devuelve siempre al usuario.',p:[1,2,4,7,8,9,10]},
+{id:'F2',t:'Digitalización y reconocimiento de texto',c:'OCR',d:'Un motor OCR basado en redes Transformer reconstruye el texto y el formato del documento para generar un archivo editable en Word (.docx) o PDF con texto buscable. No solo lee: convierte el papel en un documento digital utilizable.',p:[9,16]},
+{id:'F3',t:'Protección de datos sensibles',c:'PRIVACIDAD',d:'Un modelo local de reconocimiento de entidades detecta DUI, NIT, direcciones, datos de salud y otros datos personales. Antes de generar el archivo, el usuario decide en pantalla qué datos ocultar, tras aceptar un aviso de privacidad y dar su consentimiento.',p:[16,5]},
+{id:'F4',t:'Entrega sin almacenamiento',c:'ENTREGA',d:'El usuario ingresa su correo y recibe el archivo por canal cifrado, o escanea un QR de un solo uso para descargarlo directamente desde la memoria del robot. Así el robot no guarda documentos: entrega y olvida.',p:[3,5,16]},
+{id:'F5',t:'Comprobante de entrega',c:'SALIDA',d:'Si el usuario lo prefiere, el robot imprime un comprobante con el QR de descarga. El ticket no contiene datos del documento; solo permite recoger el archivo antes de que el enlace venza.',p:[11,5]},
+{id:'F6',t:'Destrucción de datos y registro mínimo',c:'PRIVACIDAD',d:'Al entregar o vencer el plazo, el contenido se borra de la memoria volátil y se invalida el enlace. Solo se registra un evento sin contenido (hora, estado, hash) para auditoría y mantenimiento.',p:[16]},
 {id:'F7',t:'Desplazamiento autónomo seguro',c:'NAVEGACIÓN',d:'Se mueve entre puestos de atención y oficinas construyendo su propio mapa (SLAM) con LiDAR y sensores redundantes; regresa solo a su estación de acoplamiento cuando la batería baja del 15 %.',p:[12,13,14,15]},
-{id:'F8',t:'Interacción accesible',c:'UX',d:'Panel táctil de 7 pulgadas, guía por voz en español y anillo LED de estado visibles desde cualquier ángulo. Incluye modo manual supervisado para los casos que requieren criterio humano.',p:[5,6]}
+{id:'F8',t:'Interacción accesible',c:'UX',d:'Panel táctil de 7 pulgadas, guía por voz en español y anillo LED de estado visibles desde cualquier ángulo. Incluye modo manual supervisado y botón de cancelar para devolver el original en cualquier etapa.',p:[5,6]}
 ];
 
 const PIPE=[
-['01','Ingreso del comprobante','El usuario deposita la factura en la bandeja.'],
-['02','Captura óptica OCR','Cámaras + láser leen los 38 campos del documento.'],
-['03','Decodificación QR','Se extrae el código de generación del comprobante.'],
-['04','Verificación FESV','El sello digital se valida criptográficamente.'],
-['05','Consulta DGII','Estado del NIT/NRC del emisor en línea.'],
-['06','Motor de anomalías','El modelo ML asigna un puntaje de riesgo explicable.'],
-['07','Sello «VERIFICADO»','Se imprime el sello térmico con QR de trazabilidad.'],
-['08','Bitácora de auditoría','Registro inalterable con hash encadenado SHA-256.']
+['01','Ingreso del documento','El usuario deposita el documento físico en la bandeja.'],
+['02','Consentimiento','Acepta el aviso de privacidad en el panel táctil.'],
+['03','Captura óptica','Cámaras + láser; si es doble cara, la pinza voltea la hoja.'],
+['04','OCR y reconstrucción','Se genera el texto editable del documento.'],
+['05','Datos sensibles','La IA los detecta y el usuario decide ocultarlos.'],
+['06','Generación del archivo','Se crea el Word o PDF solo en memoria (RAM).'],
+['07','Entrega','Por correo cifrado o QR de descarga de un solo uso.'],
+['08','Borrado verificado','El contenido se elimina y se devuelve el original.']
 ];
 
 const LAYERS=[
-['CAPA 01','Percepción','Sensores que observan el documento y el entorno físico.',['Visión estéreo 12 MP','Láser de línea estructurada','Cámara macro QR / IR','LiDAR 360° · SLAM','Ultrasonido ×6 · 40 kHz','Encoder de servos']],
-['CAPA 02','Cómputo e inteligencia','Toda la inferencia ocurre en el robot, sin nube.',['SoC ARM + NPU 32 TOPS','OCR Transformer (TrOCR)','Clasificador de anomalías (ML)','Post-corrección geométrica','Reglas fiscales versionadas','Firmware firmado']],
-['CAPA 03','Datos e integración','Interoperabilidad con el ecosistema fiscal salvadoreño.',['API DGII · estado NIT/NRC','Validación de sello FESV','PostgreSQL cifrado AES-256','Bitácora hash-chain SHA-256','Retención configurable','Exportación de auditoría']],
-['CAPA 04','Comunicación y seguridad','Canal cifrado de extremo a extremo y ciclo de vida seguro.',['5G · Wi-Fi 6 · BT 5.3','TLS 1.3 en tránsito','Actualizaciones OTA firmadas','Aislamiento OT/IT','RBAC por roles','Supervisión remota']]
+['CAPA 01','Percepción','Sensores que observan el documento y el entorno físico.',['Visión estéreo 12 MP','Láser de línea estructurada','Cámara macro QR / IR','Cabezal lineal de escaneo','LiDAR 360° · SLAM','Ultrasonido ×6 · 40 kHz']],
+['CAPA 02','Cómputo e inteligencia','Todo el procesamiento ocurre en el robot, sin nube y en RAM.',['SoC ARM + NPU 32 TOPS','OCR Transformer (TrOCR)','Detección de datos sensibles (NER)','Reconstrucción de formato','Post-corrección geométrica','Firmware firmado']],
+['CAPA 03','Generación y entrega','Archivo creado y entregado sin conservarlo.',['Generador Word (.docx) / PDF','Envío por correo cifrado','QR de descarga de un solo uso','Enlace con vencimiento corto','Purga de memoria verificada','Bitácora de eventos sin contenido']],
+['CAPA 04','Comunicación y seguridad','Canal cifrado y ciclo de vida seguro del equipo.',['5G · Wi-Fi 6 · BT 5.3','TLS 1.3 en tránsito','Actualizaciones OTA firmadas','Aislamiento OT/IT','RBAC por roles','Supervisión remota']]
 ];
 
 /* ============ GENERACIÓN DE CONTENIDO DOM ============ */
@@ -908,53 +914,89 @@ const platTex=tex(1024,1024,(x)=>{
   x.fillStyle='#FF5A1F';x.beginPath();x.arc(0,0,4,0,7);x.fill();
 });
 
-const screenTex=tex(512,352,(x)=>{
+function drawIdle(x){
   x.fillStyle='#0E1114';x.fillRect(0,0,512,352);
   x.fillStyle='#15191D';x.fillRect(0,0,512,54);
   x.fillStyle='#FF5A1F';x.fillRect(0,0,6,54);
-  x.fillStyle='#EDE8DC';x.font='700 22px "Chakra Petch",sans-serif';x.fillText('TOROGOZ VF-1',24,35);
+  x.fillStyle='#EDE8DC';x.font='700 22px "Chakra Petch",sans-serif';x.fillText('TOROGOZ DD-1',24,35);
   x.fillStyle='#4CC97B';x.beginPath();x.arc(452,28,6,0,7);x.fill();
   x.fillStyle='#9AA39A';x.font='500 12px monospace';x.fillText('EN LÍNEA',378,33);
   x.fillStyle='#EDE8DC';x.font='700 48px "Chakra Petch",sans-serif';x.fillText('LISTO',24,128);
   x.fillStyle='#57C97B';x.font='600 13px monospace';x.fillText('● SISTEMA OPERATIVO',200,122);
   x.fillStyle='#8F897C';x.font='500 13px monospace';
-  x.fillText('CICLO MEDIO < 10 s',24,170);x.fillText('HOY · 132 DOCS · 128 OK · 4 ALERTAS',24,196);
+  x.fillText('CICLO MEDIO < 10 s / PÁG.',24,170);x.fillText('HOY · 132 DOCS · 0 GUARDADOS',24,196);
   for(let i=0;i<13;i++){const h=10+((i*37)%46);x.fillStyle=i===9?'#E8B44A':'#2E7D4F';x.fillRect(24+i*36,330-h,22,h)}
   x.fillStyle='#605C54';x.font='500 11px monospace';x.fillText('TOCA UNA PIEZA PARA VER SU FICHA',24,344);
-});
+}
+const screenTex=tex(512,352,drawIdle);
+function paintScreen(s,a={}){
+  const x=screenTex.image.getContext('2d');x.textAlign='left';x.textBaseline='alphabetic';
+  if(s==='idle')drawIdle(x);else{
+    x.fillStyle='#0E1114';x.fillRect(0,0,512,352);x.fillStyle='#15191D';x.fillRect(0,0,512,54);x.fillStyle='#FF5A1F';x.fillRect(0,0,6,54);
+    const T=(q,px,py,f,c)=>{x.fillStyle=c||'#EDE8DC';x.font=f;x.fillText(q,px,py)};
+    const H='700 28px "Chakra Petch",sans-serif',G='500 14px monospace',GC='#9AA39A';
+    const B=(q,px,py,w,on)=>{x.fillStyle=on?'#FF5A1F':'#1C2025';x.fillRect(px,py,w,40);x.strokeStyle=on?'#FF5A1F':'#3A3E45';x.lineWidth=1;x.strokeRect(px,py,w,40);T(q,px+14,py+26,'600 15px monospace',on?'#150a05':GC)};
+    T('TOROGOZ DD-1',24,35,'700 22px "Chakra Petch",sans-serif');
+    if(s==='consent'){T('AVISO DE PRIVACIDAD',24,104,H);T('Su documento se procesa solo en la memoria',24,140,G,GC);T('del robot. No se guarda ninguna copia.',24,162,G,GC);T('Usted decide que datos se ocultan.',24,184,G,GC);B('ACEPTAR',24,262,150,a.on);B('CANCELAR',190,262,150,false);if(a.on)T('✓ CONSENTIMIENTO REGISTRADO',24,240,'600 13px monospace','#57C97B')}
+    if(s==='scan'){T('DIGITALIZANDO…',24,110,H);T(a.label.toUpperCase(),24,146,'600 18px monospace','#FF7A45');x.fillStyle='#22262B';x.fillRect(24,230,464,10);x.fillStyle='#FF5A1F';x.fillRect(24,230,464*a.p,10);T('OCR EN MEMORIA · SIN NUBE',24,268,G,GC)}
+    if(s==='flip'){T('VOLTEANDO HOJA',24,110,H);T('Documento de doble cara detectado.',24,150,G,GC);T('La pinza gira el papel para',24,176,G,GC);T('escanear tambien la cara B.',24,198,G,GC);T('◐ MANTENGA LAS MANOS FUERA',24,262,'600 13px monospace','#E8B44A')}
+    if(s==='sens'){T('DATOS SENSIBLES',24,100,H);['DUI','NIT','DIRECCION','FIRMA'].forEach((q,i)=>T('● '+q+(a.on?'  → OCULTO':'  detectado'),24,140+i*26,'500 15px monospace',a.on?'#57C97B':'#E8B44A'));B('OCULTAR',24,262,150,a.on);B('MANTENER',190,262,150,!a.on)}
+    if(s==='gen'){T('GENERANDO ARCHIVO',24,110,H);T('Formatos disponibles:',24,150,G,GC);B('WORD .DOCX',24,170,170,true);B('PDF',210,170,100,true);T('Creado en RAM · sin escribir en disco',24,264,G,GC)}
+    if(s==='mail'){T('ENVIAR POR CORREO',24,104,H);T('CORREO DEL USUARIO',24,146,'600 11px monospace',GC);x.fillStyle='#1C2025';x.fillRect(24,156,464,44);x.strokeStyle='#FF5A1F';x.strokeRect(24,156,464,44);T(a.text+(a.sent?'':'|'),38,185,'500 17px monospace');
+      if(a.sent){T('✓ ENVIADO · CANAL CIFRADO',24,250,'700 16px monospace','#57C97B');T('Sin copia en el robot',24,276,G,GC)}}
+    if(s==='qr'){x.fillStyle='#fff';x.fillRect(24,76,200,200);x.fillStyle='#111';for(let i=0;i<21;i++)for(let j=0;j<21;j++){if((i*j*7+i*3+j*5)%5<2)x.fillRect(32+i*8.4,84+j*8.4,7,7)}
+      [[32,84],[32+8.4*14,84],[32,84+8.4*14]].forEach(([qx,qy])=>{x.fillStyle='#111';x.fillRect(qx,qy,52,52);x.fillStyle='#fff';x.fillRect(qx+7,qy+7,38,38);x.fillStyle='#111';x.fillRect(qx+16,qy+16,20,20)});
+      T('ESCANEE PARA',250,120,'700 22px "Chakra Petch",sans-serif');T('DESCARGAR',250,148,'700 22px "Chakra Petch",sans-serif');T('QR de un solo uso',250,186,G,GC);T('VENCE EN 10:00',250,214,'600 15px monospace','#E8B44A');T('Sin cuenta ni registro',250,244,G,GC)}
+    if(s==='purge'){T('✓ MEMORIA BORRADA',24,120,H,'#57C97B');T('0 BYTES GUARDADOS',24,170,'700 24px "Chakra Petch",sans-serif');T('Original devuelto al usuario',24,210,G,GC);T('Listo para el siguiente documento',24,236,G,GC)}
+  }
+  screenTex.needsUpdate=true}
 
-const invoiceTex=tex(512,640,(x)=>{
+function drawFront(x,masked){
   x.fillStyle='#F5F2E9';x.fillRect(0,0,512,640);
   x.fillStyle='#1E2126';x.fillRect(0,0,512,86);
-  x.fillStyle='#F5F2E9';x.font='700 30px "Chakra Petch",sans-serif';x.fillText('FACTURA ELECTRÓNICA',24,42);
-  x.fillStyle='#FF7A45';x.font='600 13px monospace';x.fillText('FESV · EL SALVADOR',24,68);
-  x.fillStyle='#0E1013';x.font='700 15px monospace';x.fillText('CÓDIGO DE GENERACIÓN',24,116);
-  x.fillStyle='#3E4147';x.font='500 13px monospace';x.fillText('GT·9F3A-44D1-BC72-08E5-1A7F-60C3',24,138);
+  x.fillStyle='#F5F2E9';x.font='700 30px "Chakra Petch",sans-serif';x.fillText('DOCUMENTO FÍSICO',24,42);
+  x.fillStyle='#FF7A45';x.font='600 13px monospace';x.fillText('ORIGINAL · 1 PÁGINA',24,68);
+  x.fillStyle='#0E1013';x.font='700 15px monospace';x.fillText('DATOS SENSIBLES',24,116);
+  x.fillStyle='#3E4147';x.font='500 13px monospace';x.fillText('DUI · NIT · DIRECCIÓN (OCULTABLES)',24,138);
   x.fillStyle='#fff';x.fillRect(386,108,104,104);x.fillStyle='#111';
   for(let i=0;i<20;i++)for(let j=0;j<20;j++){if((i*j*7+i*3+j*5)%5<2)x.fillRect(391+i*4.7,113+j*4.7,3.8,3.8)}
   [[391,113],[391+4.7*15,113],[391,113+4.7*15]].forEach(([qx,qy])=>{
     x.fillStyle='#111';x.fillRect(qx,qy,18,18);x.fillStyle='#fff';x.fillRect(qx+3.5,qy+3.5,11,11);
     x.fillStyle='#111';x.fillRect(qx+6.5,qy+6.5,5,5)});
-  const rows=[['EMISOR','DISTRIBUIDORA CUSCATLÁN, S.A.'],['NIT','0614-••••••-•••-1'],['FECHA','2025-11-14 · 10:42'],['CLIENTE','CONSUMIDOR FINAL']];
+  const rows=[['TITULAR','MARÍA E. HERNÁNDEZ'],['DUI','0•••••••-•'],['FECHA','2025-11-14 · 10:42'],['TIPO','CONSTANCIA']];
   let yy=252;rows.forEach(([k,v])=>{x.fillStyle='#8A8478';x.font='600 12px monospace';x.fillText(k,24,yy);
     x.fillStyle='#1E2126';x.font='500 14px monospace';x.fillText(v,140,yy);yy+=32});
   x.strokeStyle='#5A564D';x.lineWidth=1.5;x.beginPath();x.moveTo(24,376);x.lineTo(488,376);x.stroke();
   x.strokeStyle='#C9C3B5';x.lineWidth=1;
   for(let i=1;i<5;i++){x.beginPath();x.moveTo(24,376+i*36);x.lineTo(488,376+i*36);x.stroke()}
-  x.fillStyle='#1E2126';x.font='700 16px monospace';x.fillText('TOTAL   $ 118.75',320,590);
+  x.fillStyle='#1E2126';x.font='700 16px monospace';x.fillText('FOLIO   N° 0042',320,590);
   x.fillStyle='#A39D8F';x.font='500 11px monospace';x.fillText('DOCUMENTO DE DEMOSTRACIÓN — MODELO 3D',24,618);
-});
+  if(masked){x.fillStyle='#14161A';x.fillRect(136,237,340,21);x.fillRect(136,269,340,21)}
+}
+const invoiceTex=tex(512,640,x=>drawFront(x,false));
+function drawBack(x,masked){
+  x.fillStyle='#F5F2E9';x.fillRect(0,0,512,640);x.fillStyle='#1E2126';x.fillRect(0,0,512,86);
+  x.fillStyle='#F5F2E9';x.font='700 30px "Chakra Petch",sans-serif';x.fillText('REVERSO · CARA B',24,42);
+  x.fillStyle='#FF7A45';x.font='600 13px monospace';x.fillText('PÁGINA 2 · DOCUMENTO FÍSICO',24,68);
+  const rows=[['DIRECCIÓN','COL. ESCALÓN, SAN SALVADOR'],['NIT','0614-••••••-•••-1'],['OBSERV.','SIN OBSERVACIONES'],['FIRMA','~~~~~~~~~']];
+  let yy=252;rows.forEach(([k,v])=>{x.fillStyle='#8A8478';x.font='600 12px monospace';x.fillText(k,24,yy);x.fillStyle='#1E2126';x.font='500 14px monospace';x.fillText(v,140,yy);yy+=32});
+  x.strokeStyle='#C9C3B5';x.lineWidth=1;for(let i=0;i<7;i++){x.beginPath();x.moveTo(24,400+i*30);x.lineTo(488,400+i*30);x.stroke()}
+  x.fillStyle='#A39D8F';x.font='500 11px monospace';x.fillText('DOCUMENTO DE DEMOSTRACIÓN — CARA B',24,618);
+  if(masked){x.fillStyle='#14161A';x.fillRect(136,237,340,21);x.fillRect(136,269,340,21)}
+}
+const backTex=tex(512,640,x=>drawBack(x,false));
+function repaintDoc(masked){drawFront(invoiceTex.image.getContext('2d'),masked);invoiceTex.needsUpdate=true;drawBack(backTex.image.getContext('2d'),masked);backTex.needsUpdate=true}
 
 const receiptTex=tex(320,264,(x)=>{
   x.fillStyle='#F5F2E9';x.fillRect(0,0,320,264);
   x.strokeStyle='#E0541C';x.lineWidth=3;x.setLineDash([7,5]);x.strokeRect(10,10,300,244);x.setLineDash([]);
-  x.fillStyle='#D14A18';x.font='700 32px "Chakra Petch",sans-serif';x.fillText('✓ VERIFICADO',28,58);
-  x.fillStyle='#1E2126';x.font='600 14px monospace';x.fillText('TOROGOZ VF-1',28,94);
+  x.fillStyle='#D14A18';x.font='700 32px "Chakra Petch",sans-serif';x.fillText('✓ DIGITALIZADO',28,58);
+  x.fillStyle='#1E2126';x.font='600 14px monospace';x.fillText('TOROGOZ DD-1',28,94);
   x.fillStyle='#5A564D';x.font='500 12px monospace';x.fillText('2025-11-14 · 10:42:07',28,120);
-  x.fillText('ID BITÁCORA 0x7C2F…A91',28,142);
+  x.fillText('ENLACE DE UN SOLO USO · 10 MIN',28,142);
   x.fillStyle='#111';
   for(let i=0;i<10;i++)for(let j=0;j<9;j++){if((i*j*3+i+j)%4<2)x.fillRect(30+i*9,164+j*9,7,7)}
-  x.fillStyle='#8A8478';x.font='500 9px monospace';x.fillText('COMPROBANTE DE VALIDACIÓN — DEMO',150,250);
+  x.fillStyle='#8A8478';x.font='500 9px monospace';x.fillText('COMPROBANTE DE ENTREGA — DEMO',150,250);
 });
 
 /* --- plataforma giratoria --- */
@@ -1095,10 +1137,8 @@ bx(armLG,sph(0.037),M(C.graphite,{r:0.35,mt:0.5}),0,-0.175,0);
 const foL=new THREE.Group();foL.position.set(0,-0.175,0);foL.rotation.set(-0.30,0,0.55);armLG.add(foL);
 bx(foL,cyl(0.024,0.024,0.16),M(C.cream,{r:0.45}),0,-0.08,0);
 bx(foL,bxg(0.05,0.045,0.05),M(C.graphite,{r:0.4}),0,-0.18,0);
-bx(foL,bxg(0.012,0.075,0.022),M(C.steel,{mt:0.5,r:0.4}),-0.027,-0.235,0,0,0,0.10);
-bx(foL,bxg(0.012,0.075,0.022),M(C.steel,{mt:0.5,r:0.4}),0.027,-0.235,0,0,0,-0.10);
-bx(foL,bxg(0.014,0.02,0.024),M(C.orangeD,{r:0.6}),-0.024,-0.272,0);
-bx(foL,bxg(0.014,0.02,0.024),M(C.orangeD,{r:0.6}),0.024,-0.272,0);
+const jaws=[-1,1].map(s=>[bx(foL,bxg(0.012,0.075,0.022),M(C.steel,{mt:0.5,r:0.4}),s*0.027,-0.235,0,0,0,-s*0.10),bx(foL,bxg(0.014,0.02,0.024),M(C.orangeD,{r:0.6}),s*0.024,-0.272,0),s]);
+const setGrip=k=>jaws.forEach(([f,q,s])=>{f.position.x=s*(0.027-0.017*k);f.rotation.z=-s*0.10*(1-k);q.position.x=s*(0.024-0.017*k)});
 reg('grip',[U(armLG,-1,0.1,0.15,0.5)],0,-0.03,-0.16,0.06);
 
 /* 11 · Ranura de validación */
@@ -1185,7 +1225,10 @@ reg('estop',[U(esG,0,0.35,-1,0.5)],0,0.055,0.71,-0.15);
 
 /* --- objetos de demostración (no son piezas) --- */
 docG=new THREE.Group();docG.position.set(0,0.462,0.225);docG.rotation.x=0.30;robot.add(docG);
-doc=bx(docG,bxg(0.19,0.0025,0.21),new THREE.MeshStandardMaterial({map:invoiceTex,roughness:0.85}));
+doc=new THREE.Group();docG.add(doc);
+bx(doc,bxg(0.19,0.0025,0.21),new THREE.MeshStandardMaterial({color:0xE9E5DA,roughness:0.9}));
+bx(doc,new THREE.PlaneGeometry(0.19,0.21),new THREE.MeshStandardMaterial({map:invoiceTex,roughness:0.85}),0,0.00135,0,-Math.PI/2);
+bx(doc,new THREE.PlaneGeometry(0.19,0.21),new THREE.MeshStandardMaterial({map:backTex,roughness:0.85}),0,-0.00135,0,Math.PI/2);
 doc.visible=false;
 receipt=new THREE.Mesh(bxg(0.11,0.002,0.095),new THREE.MeshStandardMaterial({map:receiptTex,roughness:0.85}));
 receipt.position.set(0,0.372,0.15);receipt.visible=false;receipt.castShadow=true;robot.add(receipt);
@@ -1316,41 +1359,94 @@ function setLed(hex){ledMat.emissive.setHex(hex)}
 function rotTw(o,ax,to,dur,delay){const from=o.rotation[ax];
   tw({dur,delay,ease:easeIO,u:k=>o.rotation[ax]=from+(to-from)*k})}
 
+let duplex=true,deliv='qr';
+const duplexBtn=$('#duplexBtn'),delivBtn=$('#delivBtn');
+duplexBtn.addEventListener('click',()=>{if(scanning)return;duplex=!duplex;duplexBtn.classList.toggle('on',duplex);duplexBtn.textContent=duplex?'DOBLE CARA':'UNA CARA'});
+delivBtn.addEventListener('click',()=>{if(scanning)return;deliv=deliv==='qr'?'mail':'qr';delivBtn.textContent='ENTREGA: '+(deliv==='qr'?'QR':'CORREO')});
+/* posturas del brazo-pinza: [hombro X, hombro Z, antebrazo X, antebrazo Z] */
+const RP={rest:[0,-0.30,-0.30,0.55],way:[0.256,-0.514,-2.149,0.005],pre:[0.171,-0.235,-2.189,0.354],grasp:[0.223,-0.311,-1.88,0.464],lift:[0.046,-0.242,-2.25,0.342]};
+function armTo(name,dur){const f=[armLG.rotation.x,armLG.rotation.z,foL.rotation.x,foL.rotation.z],q=RP[name];
+  tw({dur,ease:easeIO,u:k=>{armLG.rotation.x=f[0]+(q[0]-f[0])*k;armLG.rotation.z=f[1]+(q[1]-f[1])*k;foL.rotation.x=f[2]+(q[2]-f[2])*k;foL.rotation.z=f[3]+(q[3]-f[3])*k}})}
+
 function runScan(){
-  if(scanning)return;scanning=true;scanBtn.disabled=true;
+  if(scanning)return;scanning=true;scanBtn.disabled=duplexBtn.disabled=delivBtn.disabled=true;
   if(exploded)setExploded(false);
   scanTO.forEach(clearTimeout);scanTO=[];cLog.innerHTML='';
-  setLed(0xE8B44A);cStatus.textContent='EJECUTANDO VERIFICACIÓN…';cDot.className='c-dot warn';
-  doc.visible=false;receipt.visible=false;
+  setLed(0xE8B44A);cStatus.textContent='DIGITALIZANDO…';cDot.className='c-dot warn';
+  doc.visible=false;receipt.visible=false;doc.rotation.x=0;docG.position.set(0,0.78,0.225);setGrip(0);
+  armLG.rotation.set(0,0,-0.30);foL.rotation.set(-0.30,0,0.55);repaintDoc(false);paintScreen('idle');
   const S=(ms,f)=>scanTO.push(setTimeout(f,ms));
   const L=(ms,txt,cls)=>S(ms,()=>log(txt,cls||'',(ms/1000).toFixed(1)));
-  tweenCam(new THREE.Vector3(1.7,0.95,2.95),new THREE.Vector3(0,0.6,0.14),900);
-  S(150,()=>log('— INICIANDO CICLO DE VERIFICACIÓN —','sys'));
-  S(550,()=>{doc.visible=true;const y0=0.462;
-    tw({dur:620,ease:easeO,u:k=>{docG.position.y=y0+0.32*(1-k)}})});
-  L(1300,'[BANDEJA] Comprobante detectado · FACTURA');
-  S(1600,()=>{rotTw(visionG,'x',0.26,550);rotTw(laserG,'x',0.26,550);rotTw(armRG,'x',-0.22,550);
-    tw({dur:500,u:k=>laserMat.emissiveIntensity=0.35+k*1.9});
-    scanLine.visible=true;scanLight.visible=true;
-    const p0=new THREE.Vector3(0,0.575,0.187),p1=new THREE.Vector3(0,0.43,0.335);
-    tw({dur:1900,delay:150,ease:t=>t,u:k=>{scanLine.position.lerpVectors(p0,p1,k);
-      scanLight.position.copy(scanLine.position);scanLight.position.y+=0.04}});
-    log('[OCR] 38/38 campos extraídos · conf. 99.2%','', '1.9')});
-  L(2300,'[QR] Código de generación GT·9F3A… decodificado','2.5');
-  L(2800,'[FESV] Sello digital verificado','ok','3.0');
-  L(3300,'[DGII] NIT del emisor · ACTIVO','ok','3.5');
-  L(3700,'[ML] Anomalías 0 · score 0.02 — sin riesgo','4.0');
-  S(4050,()=>{scanLine.visible=false;scanLight.visible=false;
-    rotTw(visionG,'x',0,550);rotTw(laserG,'x',0,550);rotTw(armRG,'x',0,550);
-    tw({dur:500,u:k=>laserMat.emissiveIntensity=2.25*(1-k)+0.35})});
-  S(4300,()=>{receipt.visible=true;
-    tw({dur:800,ease:easeO,u:k=>receipt.position.z=0.15+0.15*k});
-    log('[PRINT] Sello «VERIFICADO» impreso','ok','4.6')});
-  S(4950,()=>{setLed(0x4CC97B);cStatus.textContent='VEREDICTO: COMPROBANTE VÁLIDO';
-    cDot.className='c-dot ok';log('— VEREDICTO: COMPROBANTE VÁLIDO ✓ —','ok big','5.2')});
-  S(6400,()=>{log('[SYS] Bitácora actualizada · listo para el siguiente','');
-    cStatus.textContent='SISTEMA LISTO — ESPERANDO COMPROBANTE';
-    scanning=false;scanBtn.disabled=false})
+  tweenCam(new THREE.Vector3(0.7,0.95,2.9),new THREE.Vector3(0,0.6,0.15),900);
+  S(150,()=>log('— INICIANDO CICLO DE DIGITALIZACIÓN —','sys'));
+  S(550,()=>{doc.visible=true;tw({dur:620,ease:easeO,u:k=>{docG.position.y=0.462+0.32*(1-k)}})});
+  L(1300,'[BANDEJA] Documento detectado · '+(duplex?'doble cara (2 páginas)':'1 página'));
+  S(1300,()=>paintScreen('consent',{on:false}));
+  L(1900,'[PRIVACIDAD] Aviso mostrado · consentimiento aceptado','ok');
+  S(1900,()=>paintScreen('consent',{on:true}));
+  /* escaneo de una cara: cabezal OCR + láser */
+  const scanSide=(t0,label)=>{
+    S(t0,()=>{rotTw(visionG,'x',0.26,550);rotTw(laserG,'x',0.26,550);rotTw(armRG,'x',-0.22,550);
+      tw({dur:500,u:k=>laserMat.emissiveIntensity=0.35+k*1.9});
+      scanLine.visible=true;scanLight.visible=true;
+      const p0=new THREE.Vector3(0,0.575,0.187),p1=new THREE.Vector3(0,0.43,0.335);
+      tw({dur:1900,delay:150,ease:e=>e,u:k=>{scanLine.position.lerpVectors(p0,p1,k);
+        scanLight.position.copy(scanLine.position);scanLight.position.y+=0.04}});
+      paintScreen('scan',{label,p:0.12})});
+    S(t0+900,()=>paintScreen('scan',{label,p:0.55}));
+    L(t0+1900,'[OCR] '+label+' · texto reconstruido · conf. 99.2%');
+    S(t0+1950,()=>paintScreen('scan',{label,p:1}));
+    S(t0+2150,()=>{scanLine.visible=false;scanLight.visible=false;
+      rotTw(visionG,'x',0,550);rotTw(laserG,'x',0,550);rotTw(armRG,'x',0,550);
+      tw({dur:500,u:k=>laserMat.emissiveIntensity=2.25*(1-k)+0.35})});
+    return t0+2750};
+  let tEnd=scanSide(2400,duplex?'Cara A':'Documento');
+  if(duplex){
+    const f=tEnd;
+    L(f,'[ESCÁNER] Doble cara detectada · se voltea la hoja','sys');
+    S(f,()=>{paintScreen('flip');armTo('way',600)});
+    S(f+600,()=>armTo('pre',450));
+    S(f+1100,()=>armTo('grasp',450));
+    S(f+1600,()=>tw({dur:250,u:k=>setGrip(k)}));
+    L(f+1650,'[PINZA] Sujetando el borde de la hoja');
+    S(f+1950,()=>{armTo('lift',650);tw({dur:650,ease:easeIO,u:k=>docG.position.y=0.462+0.142*k})});
+    S(f+2150,()=>tw({dur:900,ease:easeIO,u:k=>doc.rotation.x=Math.PI*k}));
+    S(f+3150,()=>{armTo('grasp',650);tw({dur:650,ease:easeIO,u:k=>docG.position.y=0.462+0.142*(1-k)})});
+    S(f+3850,()=>tw({dur:250,u:k=>setGrip(1-k)}));
+    L(f+3900,'[PINZA] Hoja volteada · cara B lista');
+    S(f+4150,()=>armTo('pre',450));S(f+4650,()=>armTo('way',550));S(f+5200,()=>armTo('rest',650));
+    tEnd=scanSide(f+4300,'Cara B');
+  }
+  /* datos sensibles, archivo y entrega */
+  const a=tEnd;
+  L(a+100,'[IA] Datos sensibles: DUI, NIT, dirección'+(duplex?' · en ambas caras':''));
+  S(a+100,()=>paintScreen('sens',{on:false}));
+  S(a+800,()=>{paintScreen('sens',{on:true});repaintDoc(true)});
+  L(a+900,'[PRIVACIDAD] Datos ocultados por decisión del usuario','ok');
+  L(a+1500,'[ARCHIVO] Word/PDF generado en memoria (RAM)','ok');
+  S(a+1500,()=>paintScreen('gen'));
+  const d=a+2200;let dEnd;
+  if(deliv==='mail'){
+    S(d,()=>paintScreen('mail',{text:'ana.perez@'}));
+    S(d+500,()=>paintScreen('mail',{text:'ana.perez@correo.sv'}));
+    S(d+1100,()=>paintScreen('mail',{text:'ana.perez@correo.sv',sent:true}));
+    L(d+1100,'[CORREO] Enviado a ana.perez@correo.sv · canal cifrado','ok');
+    dEnd=d+1600;
+  }else{
+    S(d,()=>paintScreen('qr'));
+    L(d,'[ENTREGA] QR de un solo uso · vence en 10 min');
+    S(d+600,()=>{receipt.visible=true;receipt.position.z=0.15;tw({dur:800,ease:easeO,u:k=>receipt.position.z=0.15+0.15*k})});
+    L(d+600,'[PRINT] Comprobante con QR de descarga impreso','ok');
+    dEnd=d+1800;
+  }
+  L(dEnd,'[BANDEJA] Original devuelto al usuario');
+  S(dEnd,()=>tw({dur:700,ease:easeO,u:k=>docG.position.z=0.225+0.17*k}));
+  S(dEnd+900,()=>{doc.visible=false;setLed(0x4CC97B);cStatus.textContent='DOCUMENTO DIGITALIZADO Y ENTREGADO';
+    cDot.className='c-dot ok';log('— DOCUMENTO DIGITALIZADO Y ENTREGADO ✓ —','ok big',((dEnd+900)/1000).toFixed(1))});
+  S(dEnd+2300,()=>{log('[SYS] Contenido borrado de la RAM · 0 bytes almacenados','ok',((dEnd+2300)/1000).toFixed(1));paintScreen('purge')});
+  S(dEnd+3700,()=>{log('[SYS] Listo para el siguiente documento','');
+    cStatus.textContent='SISTEMA LISTO — ESPERANDO DOCUMENTO';paintScreen('idle');docG.position.z=0.225;
+    scanning=false;scanBtn.disabled=duplexBtn.disabled=delivBtn.disabled=false})
 }
 scanBtn.addEventListener('click',runScan);
 
@@ -1419,7 +1515,7 @@ requestAnimationFrame(()=>{loader.classList.add('hide');setTimeout(()=>loader.re
 
 }catch(err){
   console.error(err);
-  loader.innerHTML=`<div class="l-in"><b>TOROGOZ <em>VF-1</em></b>
+  loader.innerHTML=`<div class="l-in"><b>TOROGOZ <em>DD-1</em></b>
   <div class="l-in" style="margin-top:14px"><span>NO SE PUDO CARGAR EL MOTOR 3D DESDE EL CDN.<br>VERIFICA TU CONEXIÓN Y RECARGA LA PÁGINA.</span></div></div>`;
 }
 </script>
