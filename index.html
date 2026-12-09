@@ -257,6 +257,14 @@ nav.topbar {
   background-position: center;
   box-shadow: var(--shadow-sm);
 }
+.viewport-box::after {
+  content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none;
+  background: #020304; opacity: 0; transition: opacity 0.45s ease;
+}
+.viewport-box.power-outage::after {
+  opacity: 0.42; animation: outage-flicker 0.68s steps(2, end) 2;
+}
+@keyframes outage-flicker { 0%, 100% { opacity: 0.42; } 45% { opacity: 0.64; } }
 #c3d { position: absolute; inset: 0; z-index: 1; }
 #c3d canvas { display: block; width: 100%; height: 100%; outline: none; }
 
@@ -988,6 +996,7 @@ footer { border-top: 1px solid var(--line); padding: 40px 0 48px; background: va
           <button class="btn on" id="maskBtn" type="button">OCULTAR NER: SÍ</button>
           <button class="btn" id="delivBtn" type="button">ENTREGA: QR</button>
           <button class="btn primary" id="scanBtn" type="button">SIMULAR DIGITALIZACIÓN</button>
+          <button class="btn" id="outageBtn" type="button">SIMULAR APAGÓN + HOT-SWAP</button>
           <button class="btn danger" id="estopBtn" type="button">E-STOP</button>
         </div>
       </div>
@@ -1966,6 +1975,15 @@ try {
       T('● Factura original liberada', 24, 222, G, GC);
       T('Pulse RESTABLECER E-STOP', 24, 274, '600 13px monospace', '#E8B44A');
     }
+    if (s === 'outage') {
+      T('⚡ APAGÓN DETECTADO', 24, 108, H, '#E8B44A');
+      T(a.swapping ? 'CAMBIO DE BATERÍA EN CURSO' : 'MODO ISLA · OPERACIÓN CONTINÚA', 24, 148, G, '#EAE6DC');
+      T('RED ELÉCTRICA: 0 W', 24, 184, G, GC);
+      T(a.swapping ? 'SUPERCAPACITOR · SESIÓN PROTEGIDA' : 'LiFePO₄ + SOLAR MPPT · OCR ACTIVO', 24, 212, G, '#4CC97B');
+      x.fillStyle = '#22262E'; x.fillRect(24, 246, 464, 12);
+      x.fillStyle = a.swapping ? '#E8B44A' : '#4CC97B'; x.fillRect(24, 246, 464 * (a.swapping ? 0.48 : 0.92), 12);
+      T(a.swapping ? 'RETIRANDO PAQUETE ACTIVO…' : '✓ SERVICIO SIN INTERRUPCIÓN', 24, 292, '600 13px monospace', a.swapping ? '#E8B44A' : '#4CC97B');
+    }
     screenTex.needsUpdate = true;
   }
 
@@ -2264,6 +2282,16 @@ try {
   bx(baseG, bxg(0.22, 0.013, 0.03), M(C.steel, { mt: 0.5, r: 0.3 }), 0.13, 0.045, 0);
   reg('charge', [U(poG, 0, 0, -1, 0.45), U(baseG, -1, -0.1, -0.5, 0.70)], 0, 0, 0.115, -0.345);
 
+  /* Paquete de reserva visible: se desplaza a la bahía activa durante el hot-swap. */
+  const spareBattG = baG.clone(true);
+  spareBattG.position.set(-0.58, -0.105, -0.08);
+  spareBattG.scale.setScalar(0.64);
+  spareBattG.traverse(m => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } });
+  robot.add(spareBattG);
+  const batteryActivePos = new THREE.Vector3(0, 0, 0);
+  const batteryBasePos = new THREE.Vector3(-0.58, -0.105, -0.08);
+  let activeBattery = baG, reserveBattery = spareBattG;
+
   /* 19 Paro de emergencia */
   const esG = new THREE.Group();
   bx(esG, zcyl(0.032, 0.014), M(C.graphite, { r: 0.5, mt: 0.3 }), 0, 0.68, -0.122);
@@ -2459,11 +2487,11 @@ try {
   btnExp.addEventListener('click', () => setExploded(!exploded));
 
   /* ================= SIMULADOR Y E-STOP ================= */
-  const cLog = $('#cLog'), cStatus = $('#cStatus'), cDot = $('#cDot'), cStep = $('#cStep'), cProgBar = $('#cProgBar'), ramVal = $('#ramVal');
-  const scanBtn = $('#scanBtn'), estopBtn = $('#estopBtn');
+  const cLog = $('#cLog'), cStatus = $('#cStatus'), cDot = $('#cDot'), cStep = $('#cStep'), cProgBar = $('#cProgBar'), ramVal = $('#ramVal'), batVal = $('#batVal');
+  const scanBtn = $('#scanBtn'), outageBtn = $('#outageBtn'), estopBtn = $('#estopBtn');
   const duplexBtn = $('#duplexBtn'), fmtBtn = $('#fmtBtn'), maskBtn = $('#maskBtn'), delivBtn = $('#delivBtn');
 
-  let scanning = false, estopped = false, scanTO = [];
+  let scanning = false, estopped = false, outage = false, scanTO = [], outageTO = [];
   let duplex = true, fmt = 'docx', maskSens = true, deliv = 'qr';
   const fmtName = f => f === 'docx' ? 'Word (.docx)' : f === 'pdf' ? 'PDF buscable' : 'CSV / Excel (.xlsx)';
   const fmtExt = f => f === 'docx' ? '.docx' : f === 'pdf' ? '.pdf' : '.csv/.xlsx';
@@ -2510,13 +2538,46 @@ try {
   }
 
   function setSimDisabled(dis) {
-    scanBtn.disabled = duplexBtn.disabled = fmtBtn.disabled = maskBtn.disabled = delivBtn.disabled = dis;
+    scanBtn.disabled = outageBtn.disabled = duplexBtn.disabled = fmtBtn.disabled = maskBtn.disabled = delivBtn.disabled = dis;
+  }
+
+  const viewportBox = stage.closest('.viewport-box');
+  function setBackupPower(active) {
+    viewportBox.classList.toggle('power-outage', active);
+    if (!active) {
+      sync3DTheme(document.documentElement.classList.contains('light'));
+      return;
+    }
+    hemi.intensity = 0.22;
+    key.intensity = 0.14;
+    fill.intensity = 0.08;
+    rim.intensity = 0.12;
+  }
+  function moveBattery(pack, target, scale, dur, turn = 0, delay = 0) {
+    const from = pack.position.clone(), fromScale = pack.scale.x, fromTurn = pack.rotation.y;
+    tw({ dur, delay, ease: easeIO, u: k => {
+      pack.position.lerpVectors(from, target, k);
+      pack.scale.setScalar(fromScale + (scale - fromScale) * k);
+      pack.rotation.y = fromTurn + (turn - fromTurn) * k;
+    }});
+  }
+  function resetBatteryPacks() {
+    baG.position.copy(batteryActivePos); baG.scale.setScalar(1); baG.rotation.set(0, 0, 0);
+    spareBattG.position.copy(batteryBasePos); spareBattG.scale.setScalar(0.64); spareBattG.rotation.set(0, 0, 0);
+    activeBattery = baG; reserveBattery = spareBattG;
+  }
+  function cancelOutage() {
+    outageTO.forEach(clearTimeout); outageTO = [];
+    outage = false;
+    setBackupPower(false);
+    outageBtn.textContent = 'SIMULAR APAGÓN + HOT-SWAP';
   }
 
   estopBtn.addEventListener('click', () => {
     switchSideTab('tel');
     if (!estopped) {
       scanTO.forEach(clearTimeout); scanTO = [];
+      cancelOutage(); resetBatteryPacks();
       scanning = false; estopped = true;
       setSimDisabled(true);
       estopBtn.textContent = 'RESTABLECER E-STOP';
@@ -2545,10 +2606,82 @@ try {
       cStatus.textContent = 'SISTEMA LISTO';
       setStep(0);
       setRam('0.0 MB · LIMPIA', 'ram-ok');
+      batVal.textContent = '96% · 8 h · SOLAR + MPPT';
       paintScreen('idle');
       log('[SYS] E-STOP restablecido · Verificación de seguridad OK', 'ok', '0.0');
     }
   });
+
+  function runOutage() {
+    if (scanning || estopped || outage) return;
+    outage = true;
+    setSimDisabled(true);
+    outageBtn.textContent = 'APAGÓN EN CURSO…';
+
+    const begin = () => {
+      switchSideTab('tel');
+      cLog.innerHTML = '';
+      setBackupPower(true);
+      setLed(0xE8B44A);
+      cDot.className = 'c-dot warn';
+      cStatus.textContent = 'CORTE DE RED · RESPALDO ACTIVO';
+      setStep(0);
+      setRam('0.0 MB · SESIÓN SEGURA', 'ram-ok');
+      batVal.textContent = '14% · RED: 0 W · RESPALDO';
+      paintScreen('outage', { swapping: false });
+      activeViewLabel.textContent = 'MODO ISLA';
+      log('⚡ [RED] Apagón detectado · entrada AC = 0 W', 'bad', '0.0');
+      log('[BMS] LiFePO₄ mantiene la carga · OCR y navegación siguen activos', 'ok', '0.3');
+
+      const O = (ms, fn) => outageTO.push(setTimeout(fn, ms));
+      O(1100, () => {
+        cStatus.textContent = 'HOT-SWAP SOLICITADO';
+        batVal.textContent = '14% · SUPERCAPACITOR ACTIVO';
+        paintScreen('outage', { swapping: true });
+        log('[BMS] Nivel crítico controlado · supercapacitor protege la sesión', 'sys', '1.1');
+      });
+      O(1900, () => {
+        const outgoing = activeBattery, incoming = reserveBattery;
+        moveBattery(outgoing, batteryBasePos, 0.64, 1250, 0.45);
+        moveBattery(incoming, batteryActivePos, 1, 1250, 0, 0.58);
+        activeBattery = incoming;
+        reserveBattery = outgoing;
+        log('[BASE DUAL] Retirando batería activa · paquete cargado en tránsito', 'sys', '1.9');
+      });
+      O(3350, () => {
+        cStatus.textContent = 'BATERÍA DE RESPALDO INSTALADA';
+        batVal.textContent = '100% · 8 h · RED: 0 W';
+        setLed(0x4CC97B);
+        cDot.className = 'c-dot';
+        paintScreen('outage', { swapping: false });
+        log('[HOT-SWAP] Batería de reserva acoplada · sin reinicio ni pérdida de RAM', 'ok', '3.4');
+      });
+      O(5000, () => {
+        cStatus.textContent = 'MODO ISLA · SISTEMA OPERATIVO';
+        log('✓ [SERVICIO] Digitalización, Edge AI y sensores continúan operativos', 'ok big', '5.0');
+      });
+      O(7100, () => {
+        setBackupPower(false);
+        resetBatteryPacks();
+        cStatus.textContent = 'SISTEMA LISTO · RED RESTABLECIDA';
+        batVal.textContent = '98% · 8 h · SOLAR + MPPT';
+        paintScreen('idle');
+        log('[RED] Suministro restablecido · batería rotativa en recarga', 'ok', '7.1');
+        outage = false;
+        outageTO = [];
+        setSimDisabled(false);
+        outageBtn.textContent = 'SIMULAR APAGÓN + HOT-SWAP';
+      });
+    };
+
+    if (exploded) {
+      setExploded(false);
+      outageTO.push(setTimeout(begin, 900));
+    } else {
+      begin();
+    }
+  }
+  outageBtn.addEventListener('click', runOutage);
 
   function runScan() {
     if (scanning || estopped) return;
