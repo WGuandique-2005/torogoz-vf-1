@@ -231,6 +231,7 @@ nav.topbar {
   padding: 8px 14px; border-radius: 8px; border: 1px solid var(--line);
   background: var(--bg2); transition: 0.15s;
 }
+.m-chip.warn { border-color: var(--warn); color: var(--warn); background: var(--warn-soft); }
 .hero-cta:hover { border-color: var(--acc); color: var(--acc); }
 
 /* Parte B: 3D Studio Workspace (2 columnas en desktop, 1 en <1080px) */
@@ -865,7 +866,7 @@ footer { border-top: 1px solid var(--line); padding: 40px 0 48px; background: va
       <div class="hero-right">
         <div class="meta-pills">
           <span class="m-chip">FACTURACIÓN · EDGE AI LOCAL</span>
-          <span class="m-chip ok">CAT. 1 · RIESGO BÁSICO (ANIA)</span>
+          <span class="m-chip warn">CAT. 2 · RIESGO INTERMEDIO (ANIA)</span>
           <span class="m-chip">ISO 13482</span>
           <span class="m-chip">SOLAR 35 W · 3× LiFePO₄</span>
         </div>
@@ -1217,19 +1218,18 @@ footer { border-top: 1px solid var(--line); padding: 40px 0 48px; background: va
     <!-- 5.1 Clasificación de riesgo -->
     <div class="lblock">
       <h3>5.1 · Clasificación de riesgo</h3>
-      <div class="lsub">ART. 11 LIT. A), ART. 12 Y ART. 21 · LEY DE TECNOLOGÍAS ROBÓTICAS (D.L. N.º 340)</div>
+      <div class="lsub">ART. 11 LIT. B), ART. 12 Y ART. 21 · LEY DE TECNOLOGÍAS ROBÓTICAS (D.L. N.º 340)</div>
       <div class="risk-card">
-        <div class="stamp">
-          Categoría 1<br>Riesgo Básico
-          <small>ART. 11 LIT. A) · ANIA</small>
+        <div class="stamp" style="border-color: var(--warn); color: var(--warn); background: var(--warn-soft);">
+          Categoría 2<br>Riesgo Intermedio
+          <small>ART. 11 LIT. B) · ANIA</small>
         </div>
         <div class="risk-just">
           <ul>
-            <li><div><strong>Naturaleza y baja energía mecánica:</strong> opera exclusivamente en interiores manipulando facturas y tickets de papel con pinza de dedos blandos de TPU y control de fuerza, sin herramientas cortantes, cargas pesadas ni actuadores de alta potencia.</div></li>
-            <li><div><strong>Velocidad limitada y prevención anticolisión:</strong> desplazamiento restringido a 1.2 m/s con triple capa redundante (LiDAR 360°, 6 sensores ultrasónicos y parachoques TPE con corte inmediato), reduciendo a mínimo o nulo el riesgo de lesiones.</div></li>
-            <li><div><strong>Seguridad energética híbrida:</strong> integra panel solar monocristalino de 35 W en muy baja tensión segura (SELV) con controlador MPPT y baterías modulares LiFePO₄ térmicamente estables con protección BMS.</div></li>
-            <li><div><strong>Tratamiento efímero sin almacenamiento (Art. 21):</strong> aunque procesa datos fiscales y personales mediante Edge AI local, la manipulación ocurre solo en RAM volátil sin bases de datos persistentes ni nube, aplicando enmascaramiento NER y purga verificada tras la entrega.</div></li>
-            <li><div><strong>Control humano y salvaguarda ANIA (Arts. 6 y 12):</strong> dispone de E-Stop físico y cancelación inmediata; la clasificación definitiva corresponde a la ANIA, incorporando desde diseño estándares superiores (ISO 13482, TLS 1.3 y bitácora SHA-256).</div></li>
+            <li><div><strong>Desplazamiento autónomo en espacios compartidos:</strong> cuenta con tracción omnidireccional para circular entre oficinas, despachos y áreas de atención con presencia de personas (Art. 4), mitigando el riesgo mediante velocidad limitada a 1.2 m/s, LiDAR 360°, 6 sensores ultrasónicos y parachoques TPE.</div></li>
+            <li><div><strong>Datos personales sensibles y uso documental multifunción (Art. 21):</strong> procesa facturas con datos tributarios y personales sensibles (DUI, NIT, firmas) y podría emplearse para otros documentos confidenciales, exigiendo procesamiento exclusivo en RAM volátil, enmascaramiento NER y cifrado TLS 1.3.</div></li>
+            <li><div><strong>Sistema energético híbrido y baterías intercambiables:</strong> opera con panel solar SELV (35 W + MPPT) y un set de 3 baterías LiFePO₄ (960 Wh totales / 320 Wh c/u) con intercambio rápido (hot-swap), lo que demanda supervisión BMS, aislamiento mecánico y operadores capacitados.</div></li>
+            <li><div><strong>Exclusión de Riesgo Alto y control ANIA (Arts. 6, 11 lit. c y 12):</strong> su peso de 40 kg, pinza blanda de TPU sin herramientas cortantes y botón E-Stop descartan daños irreversibles; incorpora desde diseño ISO 13482, bitácora SHA-256 y póliza de responsabilidad civil.</div></li>
           </ul>
         </div>
       </div>
@@ -1248,7 +1248,7 @@ footer { border-top: 1px solid var(--line); padding: 40px 0 48px; background: va
         <div class="legal-item">
           <span class="art-badge">ART. 6</span>
           <h4>Primacía humana y seguridad física</h4>
-          <p>Consentimiento expreso en pantalla, cancelación con devolución inmediata de la factura, modo manual supervisado, paro físico tipo seta (Pieza 19), panel solar SELV (Pieza 20) y baterías LiFePO₄ de bajo riesgo.</p>
+          <p>Consentimiento expreso en pantalla, cancelación con devolución inmediata de la factura, modo manual supervisado, paro físico tipo seta (Pieza 19), panel solar SELV (Pieza 20) y baterías LiFePO₄ térmicamente estables con gestión BMS.</p>
         </div>
         <div class="legal-item">
           <span class="art-badge">ART. 9</span>
@@ -1546,7 +1546,7 @@ const DEFS = [
   { id:'chassis', n:14, name:'Chasis estructural + parachoques', cat:'Seguridad', comp:'Acero HSLA · parachoques con sensor de contacto', mat:'Acero · elastómero TPE', fn:'F7 · Desplazamiento autónomo', s:'Estructura portante; el parachoques corta motores al contacto.', d:'Soporta toda la estructura y aloja los módulos internos. Su parachoques naranja perimetral integra un sensor de contacto que corta de inmediato la potencia de los motores.' },
   { id:'wheels', n:15, name:'Ruedas omnidireccionales + motores hub (×3)', cat:'Estructura', comp:'3 ruedas holonómicas con motor hub', mat:'Nylon · caucho de poliuretano', fn:'F7 · Desplazamiento autónomo', s:'Desplazamiento holonómico restringido a 1.2 m/s.', d:'Tres ruedas omnidireccionales dispuestas a 90°, 210° y 330° que permiten girar sobre el propio eje en pasillos estrechos y retornar autónomamente a la estación de carga.' },
   { id:'edge', n:16, name:'Módulo de cómputo Edge AI', cat:'Cómputo', comp:'SoC ARM + NPU 32 TOPS · 16 GB RAM volátil', mat:'Módulo disipado · IP54', fn:'F2 · F3 · F6', s:'OCR fiscal, NER, validación IVA/totales y purga de RAM sin nube.', d:'Cerebro local de TOROGOZ-VF-1: ejecuta TrOCR fiscal, validación aritmética de IVA/totales, NER y generación PDF/Word/CSV/XLSX exclusivamente en RAM volátil.' },
-  { id:'batt', n:17, name:'Set de baterías LiFePO₄ intercambiables (×3)', cat:'Energía', comp:'3 paquetes de 960 Wh + BMS + supercondensador', mat:'Carcasa de aluminio aislada', fn:'F7 · Gestión energética híbrida', s:'1 activa y 2 de respaldo para operación rotativa continua.', d:'Una batería activa proporciona 8 horas de operación; las dos restantes permanecen cargadas en la base dual. El intercambio hot-swap tarda menos de 60 segundos y el supercondensador protege la sesión.' },
+  { id:'batt', n:17, name:'Set de baterías LiFePO₄ intercambiables (×3)', cat:'Energía', comp:'3× LiFePO₄, 960 Wh totales (3× 320 Wh)', mat:'Carcasa de aluminio aislada', fn:'F7 · Gestión energética híbrida', s:'1 activa y 2 de respaldo para operación rotativa continua.', d:'Una batería activa proporciona 8 horas de operación; las dos restantes permanecen cargadas en la base dual. El intercambio hot-swap tarda menos de 60 segundos y el supercondensador protege la sesión.' },
   { id:'charge', n:18, name:'Puerto de acoplamiento y base de carga dual', cat:'Energía', comp:'Contactos de oro + 2 bahías de carga simultánea', mat:'Latón bañado en oro · acero', fn:'F7 · Gestión energética híbrida', s:'Acopla el robot y mantiene dos baterías de respaldo listas.', d:'Interfaz posterior con guía física de alineación y estación base dual visible en el modelo. Carga y supervisa simultáneamente las dos baterías de respaldo para el cambio inmediato.' },
   { id:'estop', n:19, name:'Botón de paro de emergencia', cat:'Seguridad', comp:'Paro tipo seta con retención mecánica', mat:'ABS · contactos de plata', fn:'Seguridad operativa (Art. 6)', s:'Corte físico inmediato de los actuadores de movimiento.', d:'Control de último recurso ubicado en la parte superior trasera: corta físicamente la energía de los motores, purga la RAM y libera la factura o comprobante original.' },
   { id:'solar', n:20, name:'Panel solar fotovoltaico monocristalino + MPPT', cat:'Energía', comp:'Módulo monocristalino compacto de 35 W + MPPT', mat:'Vidrio templado antirreflejo · aluminio', fn:'F7 · Gestión energética híbrida', s:'Capta energía renovable desde el dorso sin obstruir los sensores.', d:'Panel solar compacto de montaje trasero y muy baja tensión segura (SELV), encapsulado en vidrio templado de bordes redondeados. Mantiene libre la antena y el LiDAR; su MPPT optimiza la captación y aísla fallas o baja irradiación.' }
